@@ -10,6 +10,7 @@ Con esto se generan los 189 fotogramas de `docs/frames/caja/`, su póster, su `m
 | `caja5.html`, `caja5.js` | La escena en three.js: luz, cámara y guion (función `estado`). El movimiento de las piezas es el mismo que `mover` de `caja_piezas_v5.py` |
 | `render5.mjs` | Abre la escena en Chrome sin ventana y guarda un PNG transparente por fotograma. Los tramos están en `TRAMOS` |
 | `a_webp.py` | Pasa los PNG a WebP en dos tamaños (1080 × 1934, calidad 80, y 720 × 1290, calidad 64), y escribe el póster y `manifest.json` |
+| `a_giro.py` | Pasa las vistas del expositor (`render5.mjs … giro 48`) a `frames/giro/` de la web: el mismo recorte cuadrado en todas, 720 × 720, WebP. Por ahora solo lo usa `web-experimental/` |
 | `prueba5.mjs` | Sirve `docs/` y hace capturas del tutorial en móvil y en escritorio |
 | `package.json` | Lo que hay que instalar con `npm install` |
 | `v4.1/` | El guion de la caja v4.1, que está parada. Se guarda como historia |

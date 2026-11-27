@@ -3,6 +3,7 @@
 //   node render5.mjs <datos> <salida> fotos t1 t2 ...   unas cuantas pruebas, en <salida>/w-<t>.png
 //   node render5.mjs <datos> <salida> todo              los 189 fotogramas, en <salida>/f_0001.png ...
 //   node render5.mjs <datos> <salida> enlace            la imagen de la vista previa del enlace (1200 x 630, con el papel de la web)
+//   node render5.mjs <datos> <salida> giro [n]          el expositor: n fotogramas cuadrados (1080 x 1080) de la caja abierta dando una vuelta (48 si no se dice)
 // <datos> es la carpeta donde mallas_v5.py dejo piezas.json.
 // Variables de entorno: MODULOS (carpeta node_modules, si no esta aqui) y CHROME (ruta de Google Chrome).
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module';
@@ -21,10 +22,10 @@ await new Promise((r) => srv.listen(0, '127.0.0.1', r));
 const browser = await puppeteer.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', headless: true,
   args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--hide-scrollbars', '--force-color-profile=srgb'] });
 const page = await browser.newPage();
-const enlace = modo === 'enlace';
-await page.setViewport(enlace ? { width: 1200, height: 630, deviceScaleFactor: 1 } : { width: 1080, height: 1934, deviceScaleFactor: 1 });
+const enlace = modo === 'enlace', giro = modo === 'giro';
+await page.setViewport(enlace ? { width: 1200, height: 630, deviceScaleFactor: 1 } : giro ? { width: 1080, height: 1080, deviceScaleFactor: 1 } : { width: 1080, height: 1934, deviceScaleFactor: 1 });
 page.on('pageerror', (e) => console.log('[error]', e.message));
-await page.goto(`http://127.0.0.1:${srv.address().port}/caja5.html${enlace ? '?enlace' : ''}`);
+await page.goto(`http://127.0.0.1:${srv.address().port}/caja5.html${enlace ? '?enlace' : giro ? '?giro' : ''}`);
 await page.waitForFunction('window.listo === true', { timeout: 180000 });
 // tramos: [t0, t1, fotogramas]; el fotograma 0 es t = 0. Los limites son los de T en caja5.js, y los fotogramas en que
 // acaba cada tramo son las paradas de 'timeline' en docs/frames/caja/manifest.json: 0, 24, 54, 88, 118, 142 y 188.
@@ -38,6 +39,11 @@ if (modo === 'fotos') {
 } else if (modo === 'enlace') {
   await page.evaluate(() => window.renderAt(0));
   await page.screenshot({ path: path.join(SALIDA, 'enlace.png'), type: 'png' }); console.log('enlace');
+} else if (giro) {
+  const n = Number(resto[0] || 48);
+  for (let i = 0; i < n; i++) { await page.evaluate((g) => window.renderGiro(g), 360 * i / n);
+    await page.screenshot({ path: path.join(SALIDA, `g_${String(i + 1).padStart(3, '0')}.png`), type: 'png', omitBackground: true }); }
+  console.log('giro', n);
 } else if (modo === 'todo') {
   const ini = Date.now();
   for (let i = 0; i < tiempos.length; i++) { await page.evaluate((t) => window.renderAt(t), tiempos[i]);

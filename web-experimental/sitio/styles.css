@@ -711,3 +711,31 @@ ol { list-style: none; }
 :root[data-lights="off"] .watch__cristal { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .watch { transform: none; transition: none; } }
 
+/* El expositor de la caja: gira sola, despacio, y se le da la vuelta con el dedo o el ratón (caja.js).
+   Deslizar en vertical encima sigue moviendo la página. Experimento del 27-nov-2026. */
+.giro { text-align: center; }
+.giro .sheet__title { margin-bottom: 0; }
+.giro__escena {
+  width: min(30rem, 94vw);
+  margin: 0.5rem auto 0;
+  aspect-ratio: 1;
+  touch-action: pan-y;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.giro__escena.is-mano { cursor: grabbing; }
+.giro__img { display: block; width: 100%; height: auto; pointer-events: none; -webkit-user-drag: none; }
+.giro__escena { position: relative; }
+.giro__lienzo { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.giro__escena.is-lista .giro__img { visibility: hidden; }
+.giro__pista {
+  margin: 0.2rem 0 0;
+  font: 500 0.72rem var(--sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.giro__pista::before { content: "↔"; margin-right: 0.6em; color: var(--blue); letter-spacing: 0; }
+

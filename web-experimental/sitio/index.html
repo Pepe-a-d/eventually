@@ -44,7 +44,7 @@
 </script>
 <link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/reenie-beanie.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=12">
+<link rel="stylesheet" href="styles.css?v=13">
 <link rel="stylesheet" href="caja.css?v=7">
 </head>
 <body>
@@ -231,6 +231,15 @@
     </div>
   </section>
 
+  <!-- El expositor: la caja abierta, girando despacio; se le da la vuelta con el dedo (caja.js, frames/giro).
+       Solo en la página del reloj: en la primera visita no se ve. Experimento del 27-nov-2026. -->
+  <section class="sheet giro" data-giro aria-labelledby="giro-t">
+    <p class="sheet__eyebrow">La caja</p>
+    <h2 class="sheet__title" id="giro-t">Por todos <span class="ink">lados.</span></h2>
+    <div class="giro__escena"><img class="giro__img" src="frames/giro/g_001.webp" width="720" height="720" alt="La caja abierta, con las dos puertas de pie y el reloj arriba, sobre su soporte." loading="lazy" decoding="async"></div>
+    <p class="giro__pista">Gírala con el dedo</p>
+  </section>
+
   <!-- El tutorial de la caja va al final, como apéndice: quien ya la ha abierto llega antes a la hora y a la nota.
        En la primera visita no cambia nada, porque entonces solo se ve la caja (caja.css). Experimento del 27-nov-2026. -->
   <!-- Rangos de los textos de la caja: cada texto aguanta toda la pausa que sigue a su gesto y cambia cuando ya ha
@@ -315,6 +324,6 @@
 </main>
 
 <script src="app.js?v=11" defer></script>
-<script src="caja.js?v=5" defer></script>
+<script src="caja.js?v=6" defer></script>
 </body>
 </html>

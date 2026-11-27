@@ -403,3 +403,63 @@
   alDeslizar();
 })();
 
+/* El expositor de la caja (sección .giro): 48 vistas de la caja abierta alrededor. Gira sola, una vuelta cada
+   18 segundos, mientras está a la vista; con el dedo o el ratón se le da la vuelta, y al soltar sigue un poco
+   por inercia y vuelve a girar sola. No se descarga hasta que se acerca.
+   (Experimento del 27-nov-2026: solo en web-experimental/, no en la web publicada.) */
+(() => {
+  'use strict';
+  const sec = document.querySelector('[data-giro]');
+  if (!sec) return;
+  const escena = sec.querySelector('.giro__escena'), img = sec.querySelector('.giro__img');
+  const lienzo = document.createElement('canvas'); lienzo.className = 'giro__lienzo'; lienzo.setAttribute('aria-hidden', 'true');
+  const ctx = lienzo.getContext('2d');
+  const mide = () => { const dpr = Math.min(window.devicePixelRatio || 1, 2), w = escena.clientWidth; lienzo.width = lienzo.height = Math.round(w * dpr); mostrado = -1; };
+  const quieta = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let fotos = [], n = 0, angulo = 0, vel = 0, visto = false, mano = null, previo = 0, ultimo = 0, tPrev = 0, soltada = 0, mostrado = -1, corriendo = false;
+  const muestra = () => {                       // se dibuja en un lienzo: cambiar la foto de un <img> tantas veces parpadea
+    if (!n) return;
+    const i = ((Math.round(angulo / 360 * n) % n) + n) % n;
+    const f = fotos[i];
+    if (i === mostrado || !f || !f.complete || !f.naturalWidth) return;
+    if (!lienzo.isConnected) { escena.appendChild(lienzo); mide(); escena.classList.add('is-lista'); }
+    ctx.clearRect(0, 0, lienzo.width, lienzo.height); ctx.drawImage(f, 0, 0, lienzo.width, lienzo.height); mostrado = i;
+  };
+  window.addEventListener('resize', () => { if (lienzo.isConnected) { mide(); muestra(); } });
+  const paso = (t) => {
+    const dt = Math.min(0.05, (t - (tPrev || t)) / 1000); tPrev = t;
+    if (mano === null) {
+      if (Math.abs(vel) > 2) { angulo += vel * dt; vel *= Math.pow(0.04, dt); }       // inercia
+      else if (!quieta && t - soltada > 1500) angulo += (360 / 18) * dt;                 // y vuelve a girar sola
+    }
+    muestra();
+    if (visto && !document.hidden) requestAnimationFrame(paso); else { corriendo = false; tPrev = 0; }
+  };
+  const arranca = () => { if (!corriendo && visto && !document.hidden) { corriendo = true; requestAnimationFrame(paso); } };
+  const carga = () => fetch('frames/giro/manifest.json', { cache: 'no-cache' }).then((r) => r.json()).then((m) => {
+    n = m.frameCount;
+    fotos = Array.from({ length: n }, (_, i) => { const im = new Image(); im.decoding = 'async'; im.src = `${m.path}/${m.pattern.replace('%03d', String(i + 1).padStart(3, '0'))}?v=${m.version}`; return im; });
+  }).catch(() => {});
+  if ('IntersectionObserver' in window) {
+    let pedido = false;
+    new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting) && !pedido) { pedido = true; carga(); } }, { rootMargin: '120% 0px' }).observe(sec);
+    new IntersectionObserver((es) => { visto = es.some((e) => e.isIntersecting); arranca(); }).observe(escena);
+  }
+  document.addEventListener('visibilitychange', arranca);
+  escena.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
+    mano = e.pointerId; previo = e.clientX; ultimo = performance.now(); vel = 0;
+    escena.setPointerCapture(e.pointerId); escena.classList.add('is-mano');
+  });
+  escena.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== mano) return;
+    const dx = e.clientX - previo, ahora = performance.now(), dt = Math.max(1, ahora - ultimo) / 1000;
+    const d = -dx * 360 / Math.max(260, escena.clientWidth * 1.3);       // arrastrar el ancho del expositor, casi una vuelta
+    angulo += d; vel = 0.7 * vel + 0.3 * (d / dt); previo = e.clientX; ultimo = ahora;
+    muestra();
+  });
+  const suelta = (e) => { if (e.pointerId !== mano) return; mano = null; soltada = performance.now(); escena.classList.remove('is-mano'); if (performance.now() - ultimo > 80) vel = 0; };
+  escena.addEventListener('pointerup', suelta);
+  escena.addEventListener('pointercancel', suelta);
+})();
+

@@ -6,7 +6,8 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const ENLACE = /[?&]enlace\b/.test(location.search);
-const W = ENLACE ? 1200 : 1080, H = ENLACE ? 630 : 1934;
+const GIRA = /[?&]giro\b/.test(location.search);           // el expositor giratorio: fotogramas cuadrados, la caja abierta dando la vuelta
+const W = ENLACE ? 1200 : 1080, H = ENLACE ? 630 : GIRA ? 1080 : 1934;
 export const DUR = 13;
 const rad = THREE.MathUtils.degToRad;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -31,7 +32,7 @@ renderer.toneMapping = THREE.NeutralToneMapping;
 renderer.toneMappingExposure = 1.0;
 
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(ENLACE ? 20 : 26, W / H, 10, 6000);
+const camera = new THREE.PerspectiveCamera(ENLACE ? 20 : GIRA ? 22 : 26, W / H, 10, 6000);
 camera.up.set(0, 0, 1);
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
@@ -199,7 +200,7 @@ function estado(t) {
 }
 
 // Lo que se mira queda en el tercio de arriba del fotograma: debajo va el texto de la pagina.
-const SUBE_PX = ENLACE ? 0 : 0.135 * H;
+const SUBE_PX = ENLACE || GIRA ? 0 : 0.135 * H;
 function ponCamara(c) {
   camera.position.copy(c.mira).addScaledVector(c.dir, c.dist);
   camera.lookAt(c.mira);
@@ -223,6 +224,22 @@ window.renderAt = (t) => {
   ponCamara(ENLACE ? { dir: new THREE.Vector3(...CAM.cerrada.dir).normalize(), dist: 1010, mira: new THREE.Vector3(8, 0, -ALTO * 0.5) } : e.cam);
   renderer.render(scene, camera);
   return { tau: e.tau };
+};
+// El expositor: la caja abierta, con las puertas de pie y el reloj arriba, vista desde 'grados' alrededor.
+// La luz gira con la cámara: es como si la caja girase en un plato bajo una luz fija.
+const SOL0 = sol.position.clone(), SOL_T0 = sol.target.position.clone();
+window.renderGiro = (grados) => {
+  const mv = movimiento(GIRO), q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), rad(grados));
+  for (const [n, g] of Object.entries(piezas)) {
+    coloca(g, GIRO, mv);
+    if (n === 'funda' || n === 'frase') setOp(g, 0);
+    g.matrixWorldNeedsUpdate = true;
+  }
+  flechaAbrir.visible = flechaCerrar.visible = false;
+  sol.position.copy(SOL0).applyQuaternion(q); sol.target.position.copy(SOL_T0).applyQuaternion(q); sol.target.updateMatrixWorld();
+  const dir = new THREE.Vector3(-0.40, -0.84, 0.46).normalize().applyQuaternion(q);
+  ponCamara({ dir, dist: 1060, mira: new THREE.Vector3(0, 0, -30) });
+  renderer.render(scene, camera);
 };
 window.DUR = DUR; window.TRAMOS_T = T;
 window.renderAt(0);
