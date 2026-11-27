@@ -403,3 +403,13 @@ Reunidas por la sesión del PC a partir de los documentos de las dos sesiones. D
 - **Pegas que se conocen:** son ya tres webs. Los dibujos del reloj son provisionales.
 - **Estado:** Hecha el 27-nov a las 18:55. Pepe no la ha visto.
 
+
+### D-40. Ver también la dirección B, «Monografía»
+- **Fecha:** 27-nov-2026, 18:55.
+- **Quién decide:** Pepe: «Haz ahora la B para ver como quedaria».
+- **Decisión:** se hace la B en `web-v2b/`, aparte de todo (no sustituye a la A ni a nada). No se publica. Lo que se hizo, en `web-v2b/LEEME.md`.
+- **Qué llevó a ella:** comparar las dos direcciones hechas, no sobre el papel. Lo de «para ver como quedaria» es suyo. **No ha dicho si cambia su elección de la A (D-39).**
+- **Qué se descartó:** nada.
+- **Pegas que se conocen:** son cuatro webs. La B depende de las fotos y fotogramas de la web publicada; no hay fotos de detalle nuevas.
+- **Estado:** Hecha el 27-nov a las 19:10. Pepe no la ha visto.
+

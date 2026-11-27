@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eventually — Monografía</title>
+<meta name="description" content="Llegará. Cuando llegue.">
+<meta name="theme-color" content="#15171C">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23fbfbf8' stroke='%23b9bdc1' stroke-width='2'/%3E%3Cpath d='M16 16 25 8' stroke='%231f3fa8' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='2.2' fill='%231f3fa8'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/reenie-beanie.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="mono.css?v=3">
+</head>
+<!-- Eventually · web-v2b «Monografía». Versión experimental, aparte de la web publicada (docs/), de web-experimental/ y de web-v2/.
+     Hecha por la sesión del PC el 27-nov-2026 (DECISIONES D-40). Usa las fotos y fotogramas de la web publicada. -->
+<body>
+
+<!-- El obturador: se abre una vez, al llegar -->
+<div class="obturador" aria-hidden="true">
+  <div class="obturador__fondo"></div>
+  <div class="obturador__hoja obturador__hoja--a"><span lang="en">Even</span></div>
+  <div class="obturador__hoja obturador__hoja--b"><span lang="en">tually</span></div>
+</div>
+
+<!-- El índice del lateral: se rellena al bajar -->
+<nav class="indice" aria-label="Capítulos">
+  <a href="#caja" data-cap="1"><b>01</b><span>La caja</span></a>
+  <a href="#montaje" data-cap="2"><b>02</b><span>El montaje</span></a>
+  <a href="#reloj" data-cap="3"><b>03</b><span>El reloj</span></a>
+  <a href="#pablo" data-cap="4"><b>04</b><span>Para Pablo</span></a>
+  <a href="#colofon" data-cap="5"><b>05</b><span>Colofón</span></a>
+</nav>
+
+<main>
+
+  <!-- ===================== Portada ===================== -->
+  <header class="portada" id="portada">
+    <img class="portada__foto" src="img/reloj.webp" width="900" height="1170" alt="" fetchpriority="high" decoding="async">
+    <p class="etq portada__arriba" lang="en"><span>Late Edition</span><span>1 of 1</span></p>
+    <h1 class="portada__nombre" lang="en">Eventually</h1>
+    <p class="mano portada__lema">Llegará. Cuando llegue.</p>
+    <a class="portada__ir etq" href="#caja">Empieza por la caja <span aria-hidden="true">↓</span></a>
+  </header>
+
+  <!-- ===================== 01 · La caja ===================== -->
+  <section class="cap cap--caja" id="caja" data-cap="1" aria-labelledby="caja-t">
+    <div class="fijo">
+      <canvas class="lienzo" data-lienzo-caja aria-hidden="true"></canvas>
+      <p class="cap__num" aria-hidden="true">01</p>
+      <h2 class="visually-hidden" id="caja-t">La caja: cómo se abre</h2>
+      <div class="textos">
+        <article class="txt" data-i="0"><p class="etq">01 · La caja</p><h3 class="txt__t">Se abre <em>girando.</em></h3><p class="txt__b">Sin llave ni botones. Gira el anillo de abajo con el dedo, como si fuera el aro.</p></article>
+        <article class="txt" data-i="1"><p class="etq">Paso 1 de 6</p><h3 class="txt__t">Quita <em>la funda.</em></h3><p class="txt__b">Tira hacia arriba.</p></article>
+        <article class="txt" data-i="2"><p class="etq">Paso 2 de 6</p><h3 class="txt__t">Gira <em>el aro.</em></h3><p class="txt__b">Hacia la derecha. Al principio no pasa nada.</p></article>
+        <article class="txt" data-i="3"><p class="etq">Paso 3 de 6</p><h3 class="txt__t">Sigue <em>girando.</em></h3><p class="txt__b">Las puertas se abren solas.</p></article>
+        <article class="txt" data-i="4"><p class="etq">Paso 4 de 6</p><h3 class="txt__t">Hasta <em>el tope.</em></h3><p class="txt__b">El reloj sube.</p></article>
+        <article class="txt" data-i="5"><p class="etq">Paso 5 de 6</p><h3 class="txt__t">Cógelo.</h3><p class="txt__b">Sale con su soporte.</p></article>
+        <article class="txt" data-i="6"><p class="etq">Para cerrar</p><h3 class="txt__t">Lo mismo, <em>al revés.</em></h3><p class="txt__b">Mete el soporte, gira hacia la izquierda y pon la funda.</p></article>
+      </div>
+      <div class="anillo" data-anillo role="slider" aria-label="Gira para abrir la caja" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+        <svg viewBox="-50 -50 100 100" aria-hidden="true"><circle r="46" class="anillo__aro"/></svg>
+        <div class="anillo__giro" data-anillo-giro aria-hidden="true"><svg viewBox="-50 -50 100 100"><g class="anillo__dientes"></g><circle cy="-38" r="4.2" class="anillo__marca"/></svg></div>
+        <span class="etq anillo__txt">Gira</span>
+      </div>
+      <a class="saltar etq" href="#montaje">Ya lo tengo →</a>
+    </div>
+  </section>
+
+  <!-- ===================== 02 · El montaje (la película del reloj) ===================== -->
+  <section class="cap cap--montaje" id="montaje" data-cap="2" aria-labelledby="montaje-t">
+    <div class="fijo">
+      <canvas class="lienzo" data-lienzo-reloj aria-hidden="true"></canvas>
+      <p class="cap__num" aria-hidden="true">02</p>
+      <h2 class="visually-hidden" id="montaje-t">El montaje, pieza a pieza</h2>
+      <div class="textos">
+        <article class="txt" data-desde="izq"><p class="etq">02 · El montaje</p><h3 class="txt__t">Pieza <em>a pieza.</em></h3><p class="txt__b">Cinco capítulos, de dentro afuera.</p></article>
+        <article class="txt" data-desde="der"><p class="etq"><b>i.</b> El corazón</p><h3 class="txt__t">No lleva pila.</h3><p class="txt__b">Dentro hay un rotor que gira con cada gesto de tu muñeca y le da cuerda. Mientras lo lleves puesto, sigue latiendo.</p></article>
+        <article class="txt" data-desde="izq"><p class="etq"><b>ii.</b> La esfera</p><h3 class="txt__t mano" lang="en">Who cares, I’m already late.</h3><p class="txt__b">Los números se cansaron de esperar en su sitio y acabaron amontonados al fondo. La hora exacta nunca fue lo importante.</p></article>
+        <article class="txt" data-desde="der"><p class="etq"><b>iii.</b> Las agujas</p><h3 class="txt__t">Señalan la hora. <em>Más o menos.</em></h3><p class="txt__b">Dos agujas de acero pulido, con una línea de luz para cuando se hace de noche. Como los números no están en su sitio, la hora la decides tú.</p></article>
+        <article class="txt" data-desde="izq"><p class="etq"><b>iv.</b> La azul</p><h3 class="txt__t">La única <em>con prisa.</em></h3><p class="txt__b">Da una vuelta por minuto, sin descanso. Es la única aguja con color, y la única que nunca llega tarde.</p></article>
+        <article class="txt" data-desde="der"><p class="etq"><b>v.</b> Por fuera</p><h3 class="txt__t">Acero para <em>todo lo demás.</em></h3><p class="txt__b">Cepillado, con cristal de zafiro y brazalete integrado. Hecho para llevarlo todos los días, llegues o no.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 03 · El reloj ===================== -->
+  <section class="cap cap--reloj" id="reloj" data-cap="3" aria-labelledby="reloj-t">
+    <div class="fijo">
+      <div class="vitrina" data-vitrina>
+        <figure class="reloj" data-reloj>
+          <img class="reloj__foto" src="img/reloj.webp" width="900" height="1170" alt="El reloj Eventually, con las agujas marcando la hora de ahora mismo." loading="lazy" decoding="async">
+          <div class="reloj__agujas" data-agujas aria-hidden="true"></div>
+          <div class="reloj__brillo" data-brillo aria-hidden="true"></div>
+        </figure>
+        <div class="lupa" data-lupa aria-hidden="true"><div class="lupa__dentro" data-lupa-dentro></div></div>
+      </div>
+      <p class="cap__num" aria-hidden="true">03</p>
+      <div class="reloj__texto">
+        <p class="etq" lang="en">03 · Late Edition · 1 of 1</p>
+        <h2 class="txt__t" id="reloj-t">Solo existe uno. <em>Es el tuyo.</em></h2>
+        <p class="reloj__hora"><span data-hora>Son las 9:12.</span> <span class="mano azul">Más o menos.</span></p>
+        <p class="etq reloj__pistas"><span>Mantén el dedo encima: lupa</span><button type="button" class="enlace etq" data-mueve>Moverlo con el móvil</button></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 04 · Para Pablo ===================== -->
+  <section class="libro" id="pablo" data-cap="4" aria-label="Para Pablo">
+    <p class="libro__num" aria-hidden="true">04</p>
+    <div class="libro__nota">
+      <p class="etq">04 · Para Pablo</p>
+      <div class="nota mano azul">
+        <p>Pablo:</p>
+        <p>No creo que con este reloj dejes de llegar tarde,</p>
+        <p>pero al menos cuando veas la hora te acordarás de mí.</p>
+        <p class="nota__firma">Pepe</p>
+      </div>
+    </div>
+    <img class="libro__foto" src="frames/m/f_0001.webp" width="720" height="1290" alt="El movimiento NH36, antes de montar la esfera." loading="lazy" decoding="async">
+    <div class="libro__ficha">
+      <h2 class="libro__t">Lo que lleva <em>dentro.</em></h2>
+      <dl class="ficha">
+        <div><dt>Movimiento</dt><dd>Seiko NH36, automático, 24 rubíes</dd></div>
+        <div><dt>Reserva</dt><dd>Unas 41 horas sin llevarlo</dd></div>
+        <div><dt>Caja</dt><dd>Acero cepillado, 40 mm, brazalete integrado</dd></div>
+        <div><dt>Cristal</dt><dd>Zafiro</dd></div>
+        <div><dt>Esfera</dt><dd>Blanca, tinta azul, doce números fuera de sitio</dd></div>
+        <div><dt>Agujas</dt><dd>Acero pulido con luz, segundero azul</dd></div>
+        <div><dt>Montado</dt><dd>A mano, por Pepe, en diciembre de 2026</dd></div>
+      </dl>
+    </div>
+    <div class="libro__uso">
+      <h2 class="libro__t">Por si <em>acaso.</em></h2>
+      <ol class="uso">
+        <li><h3>Si se ha parado</h3><p>Sin llevarlo aguanta unas 41 horas. Si se para no pasa nada: gira la corona hacia delante unas treinta vueltas, sin sacarla, y póntelo. Tu muñeca hace el resto.</p></li>
+        <li><h3>Para ponerlo en hora</h3><p>Saca la corona hasta el segundo clic y gírala. En el primero no pasa nada: es normal. La aguja azul se para mientras tanto: es el único momento en que espera a alguien.</p></li>
+        <li><h3>Si adelanta o atrasa</h3><p>Es mecánico: puede irse unos segundos al día, a veces medio minuto. Ponlo en hora de vez en cuando. O no.</p></li>
+        <li><h3>Agua</h3><p>Lluvia y lavarse las manos, sí. Ducha, piscina y mar, no: está montado a mano y no ha pasado prueba de presión.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===================== 05 · Colofón: el certificado, como la última página de un libro ===================== -->
+  <section class="colofon" id="colofon" data-cap="5" aria-labelledby="colofon-t">
+    <p class="etq">05 · Colofón</p>
+    <h2 class="colofon__uno" id="colofon-t"><span>1</span><i>/</i><span>1</span></h2>
+    <p class="colofon__texto">Este reloj, <em lang="en">Eventually</em>, <span lang="en">Late Edition</span>, se montó a mano, pieza a pieza, en diciembre de 2026. Se hizo un solo ejemplar, para Pablo. Esta página es su certificado.</p>
+    <dl class="colofon__datos">
+      <div><dt>Ejemplar</dt><dd>Nº 1 de 1</dd></div>
+      <div><dt>Movimiento</dt><dd>Seiko NH36 · nº <em class="pendiente">[provisional]</em></dd></div>
+      <div><dt>Montado por</dt><dd>Pepe</dd></div>
+    </dl>
+    <p class="colofon__firma"><span class="mano azul">Pepe</span><small class="etq">Firma <em class="pendiente">[provisional]</em></small></p>
+    <p class="etq colofon__pie" lang="en">Eventually · Late Edition · 1 of 1</p>
+  </section>
+
+</main>
+
+<script src="mono.js?v=3" defer></script>
+</body>
+</html>

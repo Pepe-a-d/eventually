@@ -1,0 +1,246 @@
+/* Eventually · web-v2b «Monografía». Como el libro de un estudio: la foto manda, la letra es enorme y hay mucho vacío.
+   Se conservan los nombres, los colores y las letras de la web publicada. Lo que se mueve, con transform u opacity. */
+
+@font-face { font-family: "Instrument Serif"; src: url("fonts/instrument-serif.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Instrument Serif"; font-style: italic; src: url("fonts/instrument-serif-italic.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Instrument Sans"; font-weight: 400 700; src: url("fonts/instrument-sans.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Reenie Beanie"; src: url("fonts/reenie-beanie.woff2") format("woff2"); font-display: swap; }
+
+:root {
+  --paper: #ECEEF0;
+  --foto: #F3F3F3;          /* el blanco de las fotos de la película del reloj */
+  --ink: #15171C;
+  --ink-soft: #555A64;
+  --rule: #CDD0D4;
+  --blue: #1F3FA8;
+  --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --hand: "Reenie Beanie", "Bradley Hand", cursive;
+  --g: clamp(1.1rem, 5vw, 2.6rem);
+  --curva: cubic-bezier(0.22, 0.7, 0.18, 1);
+  --curva-io: cubic-bezier(0.7, 0, 0.2, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--paper); scroll-behavior: auto; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.45 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+h1, h2, h3, p, dl, dd, ol, figure { margin: 0; }
+em { font-style: italic; }
+button { font: inherit; color: inherit; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.etq { font: 500 0.64rem/1.3 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); }
+.etq b { color: var(--blue); font-weight: 600; margin-right: 0.6em; letter-spacing: 0.06em; text-transform: none; font-family: var(--serif); font-size: 1.2em; font-style: italic; }
+.mano { font-family: var(--hand); font-weight: 400; }
+.azul { color: var(--blue); }
+.pendiente { font-style: normal; color: var(--ink-soft); border-bottom: 1px dashed currentColor; font-size: 0.85em; }
+
+/* ------------------------------------------------------------ el obturador */
+.obturador { position: fixed; inset: 0; z-index: 60; pointer-events: none; }
+.obturador__fondo { position: absolute; inset: 0; background: var(--ink); animation: fuera 0.01s linear 0.95s both; }
+@keyframes fuera { to { opacity: 0; } }
+.obturador__hoja {
+  position: absolute; left: 0; right: 0; height: 50.5%;
+  background: var(--ink); color: #F3F3F1;
+  display: flex; justify-content: center; overflow: hidden;
+  font: 400 clamp(5rem, 30vw, 17rem)/0.8 var(--serif); letter-spacing: -0.035em;
+  will-change: transform;
+}
+.obturador__hoja span { display: block; animation: aparece 0.7s var(--curva) both; }
+.obturador__hoja--a { top: 0; align-items: flex-end; animation: abre-a 1.2s var(--curva-io) 0.95s both; }
+.obturador__hoja--a span { transform: translateY(0.1em); padding-right: 0.5em; }
+.obturador__hoja--b { bottom: 0; align-items: flex-start; animation: abre-b 1.2s var(--curva-io) 0.95s both; }
+.obturador__hoja--b span { transform: translateY(-0.12em); padding-left: 0.35em; }
+@keyframes abre-a { to { transform: translateY(-101%); } }
+@keyframes abre-b { to { transform: translateY(101%); } }
+@keyframes aparece { from { opacity: 0; } }
+@keyframes sube { from { opacity: 0; transform: translateY(0.4em); } }
+
+/* ------------------------------------------------------------ el índice: arriba a la derecha en el móvil, en el lateral en pantallas anchas */
+.indice {
+  position: fixed; right: var(--g); top: calc(1.05rem + env(safe-area-inset-top)); z-index: 40;
+  display: flex; gap: 0.15rem;
+  opacity: 0; transition: opacity 0.5s var(--curva); pointer-events: none;
+}
+.indice.is-visible { opacity: 1; pointer-events: auto; }
+.indice a { position: relative; display: block; text-decoration: none; color: var(--ink-soft); padding: 0.2rem 0.22rem 0.35rem; font: 600 0.58rem/1 var(--sans); letter-spacing: 0.06em; font-variant-numeric: tabular-nums; }
+.indice a::after { content: ""; position: absolute; left: 0.22rem; right: 0.22rem; bottom: 0; height: 1px; background: var(--rule); transform-origin: 0 50%; transition: background-color 0.4s; }
+.indice a.is-hecho::after { background: var(--ink); }
+.indice a.is-on { color: var(--blue); }
+.indice a.is-on::after { background: var(--blue); height: 2px; }
+.indice a b { font-weight: 600; }
+.indice a span { position: absolute; right: 0.22rem; top: 1.45rem; white-space: nowrap; font: 500 0.54rem/1 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink); opacity: 0; transform: translateY(-0.3rem); transition: opacity 0.4s var(--curva), transform 0.5s var(--curva); pointer-events: none; }
+.indice a.is-on span { opacity: 1; transform: none; }
+.indice a:not(:last-child) span { right: auto; }
+.indice a.is-on span { right: 0.22rem; left: auto; }
+
+/* ------------------------------------------------------------ portada */
+.portada { position: relative; min-height: 100svh; overflow: hidden; display: grid; grid-template-rows: auto 1fr auto; padding: calc(1.2rem + env(safe-area-inset-top)) var(--g) calc(1.6rem + env(safe-area-inset-bottom)); background: #F6F4F7; }
+.portada__foto { position: absolute; left: 50%; top: 46%; width: min(118vw, 92svh * 0.769); height: auto; transform: translate(-50%, -50%); animation: zoom 2.6s var(--curva) 1.2s both; }
+@keyframes zoom { from { transform: translate(-50%, -50%) scale(1.08); } }
+.portada__arriba { position: relative; display: flex; justify-content: space-between; align-self: start; padding-right: 2rem; }
+.portada__nombre {
+  position: relative; align-self: end;
+  font: 400 clamp(5rem, 29.5vw, 26rem)/0.78 var(--serif); letter-spacing: -0.045em;
+  white-space: nowrap; margin-left: -0.06em; margin-bottom: 0.9rem;
+  animation: sube 1.2s var(--curva) 1.9s both;
+}
+.portada__lema { position: absolute; right: calc(var(--g) + 1.6rem); top: 24%; font-size: clamp(2rem, 9vw, 3.6rem); line-height: 0.95; color: var(--blue); rotate: -6deg; text-align: right; max-width: 6ch; animation: aparece 1s var(--curva) 2.3s both; }
+.portada__ir { position: relative; justify-self: start; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--ink); padding-bottom: 0.3rem; }
+
+/* ------------------------------------------------------------ capítulos fijos */
+.cap { position: relative; }
+.cap--caja { height: 820svh; }
+.cap--montaje { height: 900svh; background: var(--foto); }
+.cap--reloj { height: 260svh; }
+.fijo { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.lienzo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.cap__num {
+  position: absolute; right: -0.12em; top: -0.08em;
+  font: 400 clamp(10rem, 62vw, 40rem)/0.8 var(--serif); letter-spacing: -0.06em;
+  color: transparent; -webkit-text-stroke: 1px var(--rule);
+  pointer-events: none;
+}
+.cap--montaje .cap__num { -webkit-text-stroke-color: #DADBDD; }
+.textos { position: absolute; left: var(--g); right: var(--g); bottom: calc(1.4rem + env(safe-area-inset-bottom)); min-height: 14rem; pointer-events: none; }
+.cap--caja .textos { right: calc(var(--g) + 6.4rem); }
+.txt { position: absolute; left: 0; right: 0; bottom: 0; opacity: 0; transform: translateX(-2.4rem); transition: opacity 0.5s var(--curva), transform 0.9s var(--curva); }
+.txt[data-desde="der"] { transform: translateX(2.4rem); }
+.txt.is-on { opacity: 1; transform: none; transition-delay: 0.06s; pointer-events: auto; }
+.txt .etq { margin-bottom: 0.55rem; }
+.txt__t { font: 400 clamp(3rem, 15.5vw, 7rem)/0.84 var(--serif); letter-spacing: -0.03em; }
+.txt__t.mano { font-family: var(--hand); color: var(--blue); font-size: clamp(2.6rem, 11.5vw, 6.4rem); line-height: 0.8; rotate: -2deg; max-width: 11ch; }
+.txt__b { margin-top: 0.8rem; max-width: 30ch; color: var(--ink-soft); font-size: 0.97rem; }
+.cap--montaje .txt__b { color: #3E434C; }
+/* sobre la foto, el texto lleva su papel: blanco liso, como el de la foto */
+.cap--montaje .txt { background: rgb(243 243 243 / 0.94); padding: 0.9rem 0.9rem 0.8rem; margin: 0 -0.9rem -0.6rem; }
+.cap--montaje .textos { left: var(--g); right: var(--g); }
+
+/* el anillo: se gira con el dedo, como el aro de la caja */
+.anillo { position: absolute; right: var(--g); bottom: calc(1.6rem + env(safe-area-inset-bottom)); width: 5.6rem; height: 5.6rem; touch-action: none; cursor: grab; outline: none; }
+.anillo svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.anillo__aro { fill: rgb(236 238 240 / 0.82); stroke: var(--ink); stroke-width: 0.8; }
+.anillo__dientes line { stroke: var(--ink-soft); stroke-width: 0.6; }
+.anillo__marca { fill: var(--blue); }
+.anillo__giro { position: absolute; inset: 0; will-change: transform; }
+.anillo svg { position: absolute; inset: 0; }
+.anillo__txt { position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink); pointer-events: none; }
+.anillo.is-mano { cursor: grabbing; }
+.anillo:focus-visible .anillo__aro { stroke: var(--blue); stroke-width: 1.6; }
+.saltar { position: absolute; left: var(--g); top: calc(1.2rem + env(safe-area-inset-top)); color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--ink); padding-bottom: 0.25rem; }
+
+/* ------------------------------------------------------------ 03 · el reloj */
+.cap--reloj .fijo { background: var(--paper); }
+.vitrina { position: absolute; inset: 0; display: grid; place-items: center; perspective: 1100px; }
+.reloj {
+  position: relative; width: min(100vw, 100svh * 0.769); aspect-ratio: 900 / 1170;
+  transform-origin: 50% 40%; will-change: transform;
+  touch-action: pan-y; -webkit-user-select: none; user-select: none;
+}
+.reloj > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.reloj__foto {
+  display: block; -webkit-user-drag: none; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%), linear-gradient(to right, transparent 0, #000 7%, #000 94%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%), linear-gradient(to right, transparent 0, #000 7%, #000 94%, transparent 100%);
+  mask-composite: intersect;
+}
+.reloj__agujas { pointer-events: none; }
+.reloj__agujas > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.aguja { transform-origin: 49.4% 49.744%; will-change: transform; }
+.aguja svg, .aguja-eje { display: block; width: 100%; height: 100%; overflow: visible; }
+.aguja--h, .aguja--m { filter: drop-shadow(2px 4px 2.5px rgb(20 22 30 / 0.28)); }
+.luz { fill: #FBFBF6; }
+.azul-f { fill: var(--blue); }
+.reloj__brillo {     /* la luz que resbala por el cristal al inclinar */
+  left: 17.2% !important; top: 24.95% !important; width: 64.4% !important; height: auto !important; aspect-ratio: 1;
+  border-radius: 50%; pointer-events: none; mix-blend-mode: screen;
+  background: radial-gradient(circle at 50% 50%, rgb(255 255 255 / 0.5), rgb(255 255 255 / 0) 34%);
+  background-size: 200% 200%; background-repeat: no-repeat;
+  opacity: 0; transition: opacity 0.6s var(--curva);
+}
+.reloj.is-luz .reloj__brillo { opacity: 1; }
+.lupa {
+  position: absolute; left: 0; top: 0; width: 9.5rem; height: 9.5rem; margin: -4.75rem 0 0 -4.75rem;
+  border-radius: 50%; overflow: hidden; border: 1px solid var(--ink); background: var(--paper);
+  opacity: 0; transform: scale(0.6); transition: opacity 0.25s var(--curva); will-change: transform, opacity; pointer-events: none;
+}
+.lupa.is-on { opacity: 1; }
+.lupa__dentro { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+.lupa__dentro .reloj { position: absolute; left: 0; top: 0; transform: none; }
+.reloj__texto { position: absolute; left: var(--g); right: calc(var(--g) + 1.6rem); bottom: calc(1.4rem + env(safe-area-inset-bottom)); will-change: opacity, transform; }
+.reloj__texto .etq { margin-bottom: 0.55rem; }
+.reloj__texto { background: rgb(236 238 240 / 0.93); padding: 0.9rem 0.9rem 0.8rem; margin: 0 -0.9rem -0.6rem; }
+.reloj__texto .txt__t { font-size: clamp(2.6rem, 12.5vw, 6rem); }
+.reloj__hora { font: 400 clamp(1.6rem, 7vw, 2.6rem)/1 var(--serif); margin-top: 0.6rem; }
+.reloj__hora .mano { font-size: 1.2em; display: inline-block; rotate: -2deg; }
+.reloj__pistas { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; justify-content: space-between; margin-top: 0.9rem; }
+.enlace { background: none; border: 0; border-bottom: 1px solid var(--ink); padding: 0 0 0.2rem; color: var(--ink); cursor: pointer; }
+.cap--reloj .cap__num { top: auto; bottom: 38%; }
+
+/* ------------------------------------------------------------ 04 · para Pablo: páginas de libro */
+.libro { position: relative; padding: 6rem var(--g) 4rem; display: grid; gap: 4.5rem; overflow: hidden; }
+.libro__num { position: absolute; left: -0.1em; top: 1rem; font: 400 clamp(10rem, 62vw, 40rem)/0.8 var(--serif); letter-spacing: -0.06em; color: transparent; -webkit-text-stroke: 1px var(--rule); pointer-events: none; }
+.libro__nota { position: relative; padding-top: 34vw; }
+.libro__nota .etq { margin-bottom: 1.2rem; }
+.nota { font-size: clamp(2rem, 9vw, 3.6rem); line-height: 1.02; rotate: -1.5deg; max-width: 13ch; }
+.nota p + p { margin-top: 0.6em; }
+.nota__firma { text-align: right; }
+.libro__foto { width: calc(100% + 2 * var(--g)); margin: 0 calc(-1 * var(--g)); height: auto; aspect-ratio: 720 / 900; object-fit: cover; object-position: 50% 42%; background: var(--foto); display: block; }
+.libro__t { font: 400 clamp(2.8rem, 13vw, 6rem)/0.86 var(--serif); letter-spacing: -0.03em; margin-bottom: 1.6rem; }
+.ficha { display: grid; }
+.ficha div { display: grid; grid-template-columns: 7.2rem 1fr; gap: 0.8rem; padding: 0.7rem 0 0.65rem; border-top: 1px solid var(--rule); }
+.ficha div:last-child { border-bottom: 1px solid var(--rule); }
+.ficha dt { font: 500 0.6rem/1.7 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); }
+.ficha dd { font-size: 0.95rem; }
+.uso { list-style: none; padding: 0; display: grid; gap: 1.5rem; counter-reset: uso; }
+.uso li { counter-increment: uso; display: grid; grid-template-columns: 2.2rem 1fr; }
+.uso li::before { content: counter(uso, lower-roman) "."; font: italic 400 1.4rem/1 var(--serif); color: var(--blue); }
+.uso h3 { font: 600 0.95rem/1.3 var(--sans); grid-column: 2; }
+.uso p { grid-column: 2; color: var(--ink-soft); font-size: 0.93rem; margin-top: 0.25rem; }
+
+/* ------------------------------------------------------------ 05 · colofón */
+.colofon { min-height: 100svh; padding: 5rem var(--g) calc(3rem + env(safe-area-inset-bottom)); display: grid; align-content: center; justify-items: center; text-align: center; gap: 1.6rem; border-top: 1px solid var(--ink); }
+.colofon__uno { font: 400 clamp(9rem, 52vw, 30rem)/0.78 var(--serif); letter-spacing: -0.05em; color: var(--blue); display: flex; align-items: baseline; }
+.colofon__uno i { font-style: italic; color: var(--ink-soft); font-size: 0.42em; margin: 0 0.14em; align-self: center; }
+.colofon__texto { font: italic 400 clamp(1.35rem, 5.6vw, 2rem)/1.2 var(--serif); max-width: 22ch; }
+.colofon__texto em { font-style: normal; }
+.colofon__datos { display: grid; gap: 0.2rem; }
+.colofon__datos div { display: flex; gap: 0.6rem; justify-content: center; font-size: 0.9rem; }
+.colofon__datos dt { font: 500 0.58rem/1.8 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); }
+.colofon__firma { display: grid; justify-items: center; gap: 0.2rem; }
+.colofon__firma .mano { font-size: 2.8rem; line-height: 0.8; rotate: -4deg; border-bottom: 1px solid var(--ink); padding: 0 1.4rem 0.3rem; }
+.colofon__pie { margin-top: 2rem; }
+
+/* ------------------------------------------------------------ escritorio */
+@media (min-width: 900px) {
+  .portada__foto { width: min(60vw, 100svh * 0.769); left: 66%; top: 50%; }
+  .portada__nombre { font-size: min(26vw, 40svh); }
+  .portada__lema { right: auto; left: var(--g); top: 30%; max-width: none; }
+  .textos { left: var(--g); right: auto; width: min(34rem, 38vw); top: 50%; bottom: auto; transform: translateY(-50%); min-height: 24rem; }
+  .cap--caja .textos { right: auto; }
+  .txt { top: 50%; bottom: auto; margin-top: -6rem; }
+  .cap__num { font-size: 32vw; }
+  .indice { top: 50%; right: 1rem; flex-direction: column; gap: 0.1rem; transform: translateY(-50%); }
+  .indice a span { top: 0.2rem; right: 2rem !important; left: auto !important; }
+  .reloj { width: min(58vw, 100svh * 0.769); }
+  .reloj__texto { left: var(--g); right: auto; width: min(30rem, 34vw); bottom: auto; top: 50%; transform: translateY(-50%); }
+  .libro { grid-template-columns: repeat(12, 1fr); column-gap: 1.4rem; row-gap: 6rem; padding-top: 9rem; }
+  .libro__nota { grid-column: 2 / 7; padding-top: 14rem; }
+  .libro__foto { grid-column: 8 / 13; grid-row: 1 / 3; width: 100%; margin: 0; align-self: start; }
+  .libro__ficha { grid-column: 1 / 7; }
+  .libro__uso { grid-column: 8 / 13; }
+}
+
+/* ------------------------------------------------------------ sin movimiento */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .obturador { display: none; }
+  .cap--caja, .cap--montaje, .cap--reloj { height: auto; }
+  .fijo { position: relative; height: auto; overflow: visible; padding: 5rem var(--g) 3rem; }
+  .lienzo, .anillo, .cap__num { display: none; }
+  .textos, .reloj__texto, .cap--caja .textos, .cap--montaje .textos { position: relative; inset: auto !important; transform: none !important; width: auto; min-height: 0; }
+  .cap--montaje .txt { margin: 2.5rem 0 0; }
+  .txt { position: relative; opacity: 1; transform: none; margin-top: 2.5rem; }
+  .quieta { display: block; width: min(100%, 24rem); height: auto; margin-bottom: 1rem; }
+  .vitrina { position: relative; }
+  .saltar { position: relative; top: auto; left: auto; display: inline-block; margin-bottom: 1rem; }
+}

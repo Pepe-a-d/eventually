@@ -412,3 +412,11 @@ Tres encargos de Pepe en la misma mañana. Va todo en una entrada.
 - En el PC: `C:\Users\pepea\Documents\FusionClaude\WatchBox\web-v2\` (`ABRIR-WEB-V2.bat`, que abre `localhost:4341`) y `web-v2-vista-previa.jpg`. Pepe no la ha abierto.
 - Sigue pendiente su «sí» para subir todo lo de hoy, que está solo en local (nada toca `docs/`). **La ventana del enlace temporal de las 15:39 puede seguir abierta en el PC**: no se pudo cerrar porque el PC dejó de responder.
 
+### 27-nov-2026, 19:10 — Sesión del PC: web-v2b «Monografía» (D-40)
+
+- Pepe pidió ver también la dirección B. Hecha en `web-v2b/`, aparte. Todo en `web-v2b/LEEME.md`.
+- Usa los fotogramas de `docs/frames/` sin copiarlos (los sirve `servidor.py`). Para el PC van en el paquete solo los pequeños (`m`), y los `manifest.json` del paquete llevan solo ese tamaño.
+- Probada a 390 × 844, 320 × 640, 1440 × 900 y con «reducir movimiento», y también la copia del PC (paquete descomprimido). Probados el anillo (1,5 vueltas mueven la caja hasta «Gira el aro»), la lupa y la inclinación arrastrando. El giroscopio no se ha podido probar. Maquetaciones al deslizar: 13, 8 y 1 en cada escenario. Antes eran 209: el anillo giraba dentro de un SVG.
+- En el PC: `C:\Users\pepea\Documents\FusionClaude\WatchBox\web-v2b\` (`ABRIR-WEB-V2B.bat`, `localhost:4351`) y `web-v2b-vista-previa.jpg`.
+- Todo sigue solo en local, a la espera del «sí» de Pepe para subir.
+
