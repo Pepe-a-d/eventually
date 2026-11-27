@@ -361,3 +361,45 @@
   ['scroll', 'touchstart', 'click', 'keydown'].forEach((ev) => window.addEventListener(ev, () => { ultimo = Date.now(); if (!candado) ajusta(); }, { passive: true }));
   setInterval(ajusta, 30 * 1000);
 })();
+
+/* El reflejo del cristal (styles.css, .watch__cristal). Con ratón, el reloj sigue al puntero; en el teléfono,
+   la luz resbala al pasar el reloj por la pantalla. Mientras alguien mueve las agujas, se queda quieto.
+   (Experimento del 27-nov-2026: solo en web-experimental/, no en la web publicada.) */
+(() => {
+  'use strict';
+  const watch = document.querySelector('[data-clock]');
+  if (!watch || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+  let raton = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  let nx = 0, ny = 0, pendiente = false;
+  const pon = () => {
+    pendiente = false;
+    if (watch.classList.contains('is-mano')) return;
+    const s = watch.style;
+    s.setProperty('--ty', (nx * 9).toFixed(2) + 'deg');
+    s.setProperty('--tx', (-ny * 7).toFixed(2) + 'deg');
+    s.setProperty('--gx', (32 - nx * 26).toFixed(1) + '%');
+    s.setProperty('--gy', (28 - ny * 24).toFixed(1) + '%');
+    s.setProperty('--b', (50 - nx * 30 - ny * 30).toFixed(1) + '%');
+  };
+  const pide = () => { if (!pendiente) { pendiente = true; requestAnimationFrame(pon); } };
+  window.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      raton = true;
+      const r = watch.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight) return;
+      nx = clamp((e.clientX - (r.left + r.width / 2)) / (r.width * 0.9), -1, 1);
+      ny = clamp((e.clientY - (r.top + r.height / 2)) / (r.height * 0.9), -1, 1);
+      pide();
+    }, { passive: true });
+  const alDeslizar = () => {
+    const r = watch.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > window.innerHeight) return;
+    const v = clamp(((r.top + r.height / 2) / window.innerHeight - 0.5) * 2, -1, 1);   // -1 arriba, 1 abajo
+    if (raton) { ny = v * 0.6; } else { ny = v; nx = -v * 0.35; }
+    pide();
+  };
+  window.addEventListener('scroll', alDeslizar, { passive: true });
+  alDeslizar();
+})();
+
