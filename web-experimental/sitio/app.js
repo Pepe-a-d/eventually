@@ -32,18 +32,78 @@
     const s = now.getSeconds() + now.getMilliseconds() / 1000;
     clock.style.setProperty('--s', (s * 6).toFixed(2)); // el barrido lo sigue el CSS
 
+    let manual = null;   // minutos del día que marcan las agujas mientras alguien las mueve con el dedo
+    const texto = (h, m) => (h === 1 ? `Es la 1:${String(m).padStart(2, '0')}.` : `Son las ${h}:${String(m).padStart(2, '0')}.`);
     const update = () => {
+      if (manual !== null) return;
       const d = new Date();
       const h = d.getHours();
       const m = d.getMinutes();
       clock.style.setProperty('--m', ((m + d.getSeconds() / 60) * 6).toFixed(2));
       clock.style.setProperty('--h', (((h % 12) + m / 60) * 30).toFixed(2));
       if (reduced) clock.style.setProperty('--s', d.getSeconds() * 6); // sin barrido: salta cada 5 s
-      const mm = String(m).padStart(2, '0');
-      label.textContent = h === 1 ? `Es la 1:${mm}.` : `Son las ${h}:${mm}.`;
+      label.textContent = texto(h, m);
     };
     update();
     setInterval(update, 5000);
+
+    /* Las agujas se mueven con el dedo, como al tirar de la corona: el texto dice la hora que marcan y el
+       segundero se para, como en el reloj de verdad («es el único momento en que espera a alguien»).
+       Al soltar, vuelven solas a la hora real. Deslizar en vertical sigue moviendo la página.
+       (Experimento del 27-nov-2026: solo en web-experimental/, no en la web publicada.) */
+    const segundero = clock.querySelector('.hand--s');
+    const ahora = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60; };
+    const centro = () => { const r = clock.getBoundingClientRect(); return [r.left + r.width * 444.6 / 900, r.top + r.height * 582 / 1170]; };
+    const angulo = (e) => { const [cx, cy] = centro(); return Math.atan2(e.clientX - cx, cy - e.clientY) * 180 / Math.PI; };
+    const pinta = (t) => {
+      clock.style.setProperty('--m', (t * 6).toFixed(2));
+      clock.style.setProperty('--h', (t / 2).toFixed(2));
+      const r = ((Math.floor(t) % 1440) + 1440) % 1440;
+      label.textContent = texto(Math.floor(r / 60), r % 60);
+    };
+    let puntero = null, previo = 0, espera = 0, acaba = 0;
+    clock.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      clearTimeout(espera); clearTimeout(acaba);
+      clock.classList.remove('is-volviendo');
+      if (manual === null) manual = ahora();
+      puntero = e.pointerId; previo = angulo(e);
+      clock.setPointerCapture(e.pointerId);
+      clock.classList.add('is-mano');
+      pinta(manual);
+    });
+    clock.addEventListener('pointermove', (e) => {
+      if (e.pointerId !== puntero) return;
+      const a = angulo(e);
+      let d = a - previo;
+      if (d > 180) d -= 360;
+      if (d < -180) d += 360;
+      previo = a;
+      manual += d / 6;                       // una vuelta del minutero, una hora
+      pinta(manual);
+    });
+    const suelta = (e) => {
+      if (e.pointerId !== puntero) return;
+      puntero = null;
+      clock.classList.remove('is-mano');
+      espera = setTimeout(() => {            // un momento quieta y vuelve a la hora real, por el camino corto
+        let dif = (ahora() - manual) % 720;
+        if (dif > 360) dif -= 720;
+        if (dif < -360) dif += 720;
+        if (!reduced) clock.classList.add('is-volviendo');
+        pinta(manual + dif);
+        acaba = setTimeout(() => {
+          clock.classList.remove('is-volviendo');
+          manual = null;
+          update();
+          const d = new Date();
+          clock.style.setProperty('--s', ((d.getSeconds() + d.getMilliseconds() / 1000) * 6).toFixed(2));
+          if (segundero) { segundero.style.animation = 'none'; void segundero.getBoundingClientRect(); segundero.style.animation = ''; }
+        }, reduced ? 0 : 1700);
+      }, 1200);
+    };
+    clock.addEventListener('pointerup', suelta);
+    clock.addEventListener('pointercancel', suelta);
   }
 
   /* ---------- sin película: página normal ---------- */
