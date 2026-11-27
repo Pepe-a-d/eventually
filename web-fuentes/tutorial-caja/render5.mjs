@@ -22,14 +22,16 @@ await new Promise((r) => srv.listen(0, '127.0.0.1', r));
 const browser = await puppeteer.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', headless: true,
   args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--hide-scrollbars', '--force-color-profile=srgb'] });
 const page = await browser.newPage();
-const enlace = modo === 'enlace', giro = modo === 'giro';
-await page.setViewport(enlace ? { width: 1200, height: 630, deviceScaleFactor: 1 } : giro ? { width: 1080, height: 1080, deviceScaleFactor: 1 } : { width: 1080, height: 1934, deviceScaleFactor: 1 });
+const enlace = modo === 'enlace', giro = modo === 'giro', linea = !!process.env.LINEA;   // LINEA=1: el dibujo de plano de web-v2 (1080 x 1350)
+await page.setViewport(enlace ? { width: 1200, height: 630, deviceScaleFactor: 1 } : giro ? { width: 1080, height: 1080, deviceScaleFactor: 1 } : linea ? { width: 1080, height: 1350, deviceScaleFactor: 1 } : { width: 1080, height: 1934, deviceScaleFactor: 1 });
 page.on('pageerror', (e) => console.log('[error]', e.message));
-await page.goto(`http://127.0.0.1:${srv.address().port}/caja5.html${enlace ? '?enlace' : giro ? '?giro' : ''}`);
+await page.goto(`http://127.0.0.1:${srv.address().port}/caja5.html${enlace ? '?enlace' : giro ? '?giro' : linea ? '?linea' : ''}`);
 await page.waitForFunction('window.listo === true', { timeout: 180000 });
 // tramos: [t0, t1, fotogramas]; el fotograma 0 es t = 0. Los limites son los de T en caja5.js, y los fotogramas en que
 // acaba cada tramo son las paradas de 'timeline' en docs/frames/caja/manifest.json: 0, 24, 54, 88, 118, 142 y 188.
-export const TRAMOS = [[0, 1.5, 24], [1.5, 3.5, 30], [3.5, 5.7, 34], [5.7, 7.7, 30], [7.7, 9.3, 24], [9.3, 13.0, 46]];
+export const TRAMOS = process.env.LINEA     // en web-v2, menos fotogramas: 123 (paradas 0, 16, 36, 58, 78, 94 y 122)
+  ? [[0, 1.5, 16], [1.5, 3.5, 20], [3.5, 5.7, 22], [5.7, 7.7, 20], [7.7, 9.3, 16], [9.3, 13.0, 28]]
+  : [[0, 1.5, 24], [1.5, 3.5, 30], [3.5, 5.7, 34], [5.7, 7.7, 30], [7.7, 9.3, 24], [9.3, 13.0, 46]];
 const tiempos = [0];
 for (const [a, b, n] of TRAMOS) for (let i = 1; i <= n; i++) tiempos.push(a + (b - a) * i / n);
 fs.mkdirSync(SALIDA, { recursive: true });

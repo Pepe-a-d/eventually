@@ -392,3 +392,14 @@ Reunidas por la sesión del PC a partir de los documentos de las dos sesiones. D
 - **Pegas que se conocen:** el enlace cambia cada vez que se abre; quien lo tenga puede ver la web, nota a Pablo incluida; solo funciona con el PC encendido y la ventana abierta (mientras está abierta, Windows no se duerme); Cloudflare no garantiza que estos enlaces sin cuenta estén siempre en pie. No se ha podido probar el enlace de verdad desde la sesión del PC: su red no llega a Cloudflare. Sí se probó todo lo demás con un programa de imitación.
 - **Estado:** Activa. Primera vez el 27-nov a las 15:39, arrancada por la sesión del PC con permiso de Pepe («te doy permiso para ejecutar comandos o utilizar el ordenador»): la descarga se comprobó bien, salió el enlace y la web se abrió por él, con `https`.
 
+
+### D-39. Una web nueva, aparte: «Plano 1 de 1»
+- **Fecha:** 27-nov-2026, 18:28.
+- **Quién decide:** Pepe. Pidió (18:24) «una versión experimental de la web que hemos hecho. No sustituyas la actual: crea una versión nueva aparte», que conserve nombres, colores y letras y cambie todo lo demás, «mucho más moderno y experimental», como las webs de estudios de arquitectura y de software. La sesión del PC le propuso dos direcciones: **A, «Plano 1 de 1»** (la web como una lámina de taller: líneas finas, cotas, numeración, vista explosionada) y **B, «Monografía»** (fotos a toda pantalla, como el libro de un estudio). **Eligió la A** («Vamos con la A»).
+- **Decisión:** la web nueva va en `web-v2/`, separada de `docs/` (la publicada) y de `web-experimental/`. No se publica. Orden: portada (00), la caja (01), el montaje pieza a pieza (02), el reloj con la hora (03) y «Para Pablo»: nota, lista de piezas y certificado (04).
+- **Qué llevó a ella:** lo que pidió Pepe. La sesión del PC recomendó la A porque se puede hacer con lo que hay (el modelo de la caja, la foto sin agujas y dibujos) y la B necesita fotos que no hay. Pepe no dijo por qué la eligió.
+- **Lo que propuso la sesión del PC y Pepe no contestó:** la caja justo después de la portada, porque Pablo llega con ella cerrada; que la animación cuente la caja v5 de verdad (funda, aro, puertas, el reloj sube), no una tapa; que la revelación sea el reloj con la hora de ese momento; y «Por si acaso» en el dorso del certificado. **Se hizo así.** Si no le vale, se cambia.
+- **Qué se descartó:** la dirección B.
+- **Pegas que se conocen:** son ya tres webs. Los dibujos del reloj son provisionales.
+- **Estado:** Hecha el 27-nov a las 18:55. Pepe no la ha visto.
+

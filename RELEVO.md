@@ -403,3 +403,12 @@ Tres encargos de Pepe en la misma mañana. Va todo en una entrada.
 - Sigue pendiente su «sí» para subir lo de `web-experimental/` (ningún cambio toca `docs/`).
 - 15:39: Pepe no estaba en el PC y dio permiso para usarlo. La sesión del PC abrió `ABRIR-A-DISTANCIA.bat` con el control del ordenador (Explorador de archivos). Era la primera vez que se abría la copia en el PC, así que se crearon `sitio\` con los 14 paquetes y `cloudflared.exe`. Salió el enlace, y la página se abrió por él en el navegador de la app de Claude: cargan la página, la foto y el expositor, con `https` y la pantalla encendida disponible. **La ventana negra se ha quedado abierta en el PC:** si se cierra, o el PC se apaga o se reinicia, el enlace deja de valer.
 
+### 27-nov-2026, 18:55 — Sesión del PC: web-v2 «Plano 1 de 1» (D-39)
+
+- Pepe pidió una web nueva, aparte, mucho más moderna y experimental, con los mismos nombres, colores y letras. Le propuse dos direcciones y eligió la A, «Plano 1 de 1». Hecha en `web-v2/` (no toca `docs/` ni `web-experimental/`). Todo en `web-v2/LEEME.md`.
+- La caja está dibujada en línea desde el modelo: modo nuevo `?linea` en `web-fuentes/tutorial-caja/caja5.js` (sin luces, caras del color del papel, aristas y siluetas en tinta, el reloj en azul) y `LINEA=1 node render5.mjs … todo` (123 fotogramas de 1080 × 1350). Pasados a WebP sin pérdida sobre el papel: 2,7 MB.
+- El reloj (despiece, revelación, capas) se dibuja en SVG desde `web-v2/sitio/plano.js`, **a ojo sobre la foto: provisional.** Se mueve solo con transform y opacity. Medido en Chrome sin ventana: 60 fps; unas 14 maquetaciones en 200 pasos de scroll por escenario. Las agujas van cada una en su capa: como SVG movían toda la página.
+- Probado a 390 × 844, 320 × 640, 1440 × 900 y con «reducir movimiento». Probado también el despiece girado con el dedo, las capas de la esfera, mover las agujas y el certificado que se gira. **El giroscopio no se ha podido probar.** En iOS pide permiso con un toque; si no lo da, queda el dedo. Solo funciona con https, así que en el móvil hace falta el enlace temporal (D-38) o publicarla.
+- En el PC: `C:\Users\pepea\Documents\FusionClaude\WatchBox\web-v2\` (`ABRIR-WEB-V2.bat`, que abre `localhost:4341`) y `web-v2-vista-previa.jpg`. Pepe no la ha abierto.
+- Sigue pendiente su «sí» para subir todo lo de hoy, que está solo en local (nada toca `docs/`). **La ventana del enlace temporal de las 15:39 puede seguir abierta en el PC**: no se pudo cerrar porque el PC dejó de responder.
+

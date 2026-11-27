@@ -4,10 +4,14 @@
 // Con ?enlace en la direccion, el lienzo es de 1200 x 630 y el fondo es el papel de la web: es la imagen de la vista previa del enlace.
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const ENLACE = /[?&]enlace\b/.test(location.search);
 const GIRA = /[?&]giro\b/.test(location.search);           // el expositor giratorio: fotogramas cuadrados, la caja abierta dando la vuelta
-const W = ENLACE ? 1200 : 1080, H = ENLACE ? 630 : GIRA ? 1080 : 1934;
+// ?linea: dibujo de plano para web-v2 («Plano 1 de 1»): sin luz ni sombras, caras del color del papel, aristas y siluetas en tinta,
+// el reloj y lo azul en azul. Fotogramas de 1080 x 1350, la caja centrada.
+const LINEA_M = /[?&]linea\b/.test(location.search);
+const W = ENLACE ? 1200 : 1080, H = ENLACE ? 630 : GIRA ? 1080 : LINEA_M ? 1350 : 1934;
 export const DUR = 13;
 const rad = THREE.MathUtils.degToRad;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -26,13 +30,13 @@ const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true,
 renderer.setPixelRatio(1);
 renderer.setSize(W, H, false);
 renderer.setClearColor(ENLACE ? 0xeceef0 : 0x000000, ENLACE ? 1 : 0);
-renderer.shadowMap.enabled = true;
+renderer.shadowMap.enabled = !LINEA_M;
 renderer.shadowMap.type = THREE.PCFShadowMap;
 renderer.toneMapping = THREE.NeutralToneMapping;
 renderer.toneMappingExposure = 1.0;
 
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(ENLACE ? 20 : GIRA ? 22 : 26, W / H, 10, 6000);
+const camera = new THREE.PerspectiveCamera(ENLACE ? 20 : GIRA ? 22 : LINEA_M ? 21 : 26, W / H, 10, 6000);
 camera.up.set(0, 0, 1);
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
@@ -56,10 +60,11 @@ scene.add(relleno);
 const suelo = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000), new THREE.ShadowMaterial({ opacity: 0.2, transparent: true }));
 suelo.position.z = -ALTO - 0.05;
 suelo.receiveShadow = true;
-scene.add(suelo);
+if (!LINEA_M) scene.add(suelo);
 
 // ------------------------------------------------------------ piezas
 const COL = { blanco: 0xf7f6f2, marmol: 0xecebe7, azul: 0x1f3fa8, gris: 0x565a62, linea: 0x33353b };
+const PAPEL = 0xeceef0, TINTA = 0x2a2d34;
 const LINEA = { bisel: 0.2, rueda_central: 0.24, satelite: 0.3, funda: 0.4, frase: 0, reloj_de_pega: 0.25 };      // cuanto se marcan las aristas
 const piezas = {};
 for (const q of datos.piezas) {
@@ -68,15 +73,26 @@ for (const q of datos.piezas) {
   geo.setIndex(q.t);
   geo = geo.toNonIndexed();
   geo.computeVertexNormals();
-  const mat = new THREE.MeshStandardMaterial({ color: COL[q.color], roughness: q.color === 'gris' ? 0.6 : 0.82, metalness: q.color === 'gris' ? 0.15 : 0,
+  const azulL = q.color === 'azul' || q.color === 'gris';                  // en el plano: el reloj y lo azul, en azul
+  const mat = LINEA_M
+    ? new THREE.MeshBasicMaterial({ color: q.n === 'frase' ? COL.azul : PAPEL, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 })
+    : new THREE.MeshStandardMaterial({ color: COL[q.color], roughness: q.color === 'gris' ? 0.6 : 0.82, metalness: q.color === 'gris' ? 0.15 : 0,
     polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
   const mesh = new THREE.Mesh(geo, mat);
   mesh.castShadow = mesh.receiveShadow = true;
   const clave = Object.keys(LINEA).find((c) => q.n.startsWith(c));
-  const lineaBase = clave ? LINEA[clave] : 0.42;
-  const lines = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 30), new THREE.LineBasicMaterial({ color: COL.linea, transparent: true, opacity: lineaBase }));
+  const lineaBase = LINEA_M ? (q.n === 'frase' ? 0 : 0.9) : clave ? LINEA[clave] : 0.42;
+  const lines = new THREE.LineSegments(new THREE.EdgesGeometry(geo, LINEA_M ? 24 : 30), new THREE.LineBasicMaterial({ color: LINEA_M && azulL ? COL.azul : LINEA_M ? TINTA : COL.linea, transparent: true, opacity: lineaBase }));
   const g = new THREE.Group();
   g.add(mesh, lines);
+  if (LINEA_M && q.n !== 'frase') {                    // la silueta: las caras de atrás, empujadas hacia fuera, asoman por el borde como un trazo más grueso
+    const lisa = mergeVertices(new THREE.BufferGeometry().setAttribute('position', geo.getAttribute('position')), 0.01);
+    lisa.computeVertexNormals();
+    const hm = new THREE.MeshBasicMaterial({ color: azulL ? COL.azul : TINTA, side: THREE.BackSide, transparent: true, opacity: 1 });
+    hm.onBeforeCompile = (sh) => { sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', 'vec3 transformed = position + normal * 0.55;'); };
+    const hull = new THREE.Mesh(lisa, hm);
+    g.add(hull); g.userData.hull = hull;
+  }
   g.matrixAutoUpdate = false;
   g.userData = { mesh, lines, lineaBase, mueve: q.mueve };
   scene.add(g);
@@ -93,6 +109,7 @@ function setOp(g, op) {
   m.opacity = op;
   mesh.castShadow = op > 0.5;
   lines.material.opacity = lineaBase * op;
+  if (g.userData.hull) g.userData.hull.material.opacity = op;
 }
 
 // La flecha azul que dice hacia donde se gira: un arco plano con punta, delante de la caja.
@@ -200,7 +217,7 @@ function estado(t) {
 }
 
 // Lo que se mira queda en el tercio de arriba del fotograma: debajo va el texto de la pagina.
-const SUBE_PX = ENLACE || GIRA ? 0 : 0.135 * H;
+const SUBE_PX = ENLACE || GIRA || LINEA_M ? 0 : 0.135 * H;
 function ponCamara(c) {
   camera.position.copy(c.mira).addScaledVector(c.dir, c.dist);
   camera.lookAt(c.mira);
