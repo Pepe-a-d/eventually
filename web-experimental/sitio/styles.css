@@ -671,3 +671,10 @@ ol { list-style: none; }
 }
 .watch__hint::before { content: "↻"; margin-right: 0.6em; color: var(--blue); letter-spacing: 0; }
 
+/* «Escúchalo», al lado de «Apagar la luz» y con su mismo estilo: el punto late 6 veces por segundo mientras suena.
+   Experimento del 27-nov-2026. */
+.listen { margin-left: 1.6rem; }
+.listen[aria-pressed="true"]::before { animation: latido 0.3333s steps(1) infinite; }
+@keyframes latido { 50% { transform: scale(0.7); } }
+@media (prefers-reduced-motion: reduce) { .listen[aria-pressed="true"]::before { animation: none; } }
+

@@ -157,6 +157,81 @@
     }
   }
 
+  /* ---------- «Escúchalo»: el latido del movimiento ----------
+     El NH36 late 6 veces por segundo (21.600 alternancias por hora). El sonido se hace aquí mismo, sin ficheros:
+     un golpe seco de metal, «tic» y «tac» un poco distintos. Solo suena si se pulsa el botón; se calla mientras
+     alguien mueve las agujas (al tirar de la corona el volante se para) y se apaga solo al salir de esta parte.
+     (Experimento del 27-nov-2026: solo en web-experimental/, no en la web publicada.) */
+
+  function setupListen() {
+    const btn = document.querySelector('[data-listen]');
+    const section = document.querySelector('[data-now-section]');
+    const clock = document.querySelector('[data-clock]');
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!btn || !AC) { btn?.remove(); return; }
+    let ctx = null, master = null, golpes = null, timer = 0, next = 0, n = 0, on = false;
+
+    function golpe(sr, freq, peso) {             // ruido muy corto filtrado en banda: suena a tic de metal
+      const len = Math.round(sr * 0.045), out = new Float32Array(len);
+      const w = 2 * Math.PI * freq / sr, q = 7, al = Math.sin(w) / (2 * q), cw = Math.cos(w), a0 = 1 + al;
+      const b0 = al / a0, b2 = -al / a0, a1 = -2 * cw / a0, a2 = (1 - al) / a0;
+      let x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+      const w2 = 2 * Math.PI * (freq * 0.31) / sr, s2 = Math.exp(-1 / (sr * 0.006));
+      let e2 = peso;
+      for (let i = 0; i < len; i++) {
+        const t = i / sr;
+        const x = (Math.random() * 2 - 1) * Math.exp(-t / 0.0022);
+        const y = b0 * x + b2 * x2 - a1 * y1 - a2 * y2;
+        x2 = x1; x1 = x; y2 = y1; y1 = y;
+        out[i] = y * 2.4 + Math.sin(w2 * i) * e2 * 0.05;   // y un poco de cuerpo, más grave
+        e2 *= s2;
+      }
+      const b = ctx.createBuffer(1, len, sr); b.copyToChannel(out, 0); return b;
+    }
+
+    function programa() {                         // deja colocados los golpes de los próximos 150 ms
+      const ahora = ctx.currentTime;
+      if (next < ahora) next = ahora + 0.03;
+      while (next < ahora + 0.15) {
+        if (!clock || !clock.classList.contains('is-mano')) {
+          const src = ctx.createBufferSource(), g = ctx.createGain();
+          src.buffer = golpes[n % 2];
+          g.gain.value = 0.85 + Math.random() * 0.3;
+          src.connect(g).connect(master); src.start(next);
+        }
+        n++; next += 1 / 6 + (Math.random() - 0.5) * 0.002;
+      }
+    }
+
+    function enciende() {
+      if (!ctx) {
+        ctx = new AC();
+        master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
+        golpes = [golpe(ctx.sampleRate, 4200, 1), golpe(ctx.sampleRate, 3500, 0.8)];
+      }
+      ctx.resume();
+      master.gain.cancelScheduledValues(ctx.currentTime);
+      master.gain.setTargetAtTime(0.5, ctx.currentTime, 0.25);
+      next = 0; clearInterval(timer); timer = setInterval(programa, 50); programa();
+      on = true; btn.setAttribute('aria-pressed', 'true'); btn.textContent = 'Silencio';
+    }
+    function apaga() {
+      if (!on) return;
+      on = false; btn.setAttribute('aria-pressed', 'false'); btn.textContent = 'Escúchalo';
+      clearInterval(timer);
+      if (ctx) {
+        master.gain.cancelScheduledValues(ctx.currentTime);
+        master.gain.setTargetAtTime(0, ctx.currentTime, 0.12);
+        setTimeout(() => { if (!on) ctx.suspend(); }, 700);
+      }
+    }
+    btn.addEventListener('click', () => (on ? apaga() : enciende()));
+    document.addEventListener('visibilitychange', () => { if (document.hidden) apaga(); });
+    if (section && 'IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => { if (!entries.some((e) => e.isIntersecting)) apaga(); }).observe(section);
+    }
+  }
+
   /* ---------- la nota se escribe renglón a renglón al llegar a ella ---------- */
 
   function setupNote() {
@@ -190,6 +265,7 @@
 
   startClock();
   setupLights();
+  setupListen();
   setupNote();
 
   if (reduced) {
