@@ -640,3 +640,8 @@ ol { list-style: none; }
 
 [data-motion="reduced"] .hero__tagline,
 .no-js .hero__tagline { margin-top: 1rem; }
+
+/* Tocar la película del reloj avanza de texto en texto (caja.js): en el ordenador, la mano lo dice.
+   Experimento del 27-nov-2026. */
+[data-stage] .stage__sticky { cursor: pointer; }
+[data-motion="reduced"] [data-stage] .stage__sticky { cursor: auto; }

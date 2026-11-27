@@ -28,6 +28,7 @@ Plantilla:
 - **Para Pepe:** hacer doble clic en `ABRIR-WEB-EXPERIMENTAL.bat` y decir si se abre.
 - **Primer experimento, 14:32.** Pepe: «En experimental: Realiza un único cambio en la web que mejore la experiencia del usuario manteniendo todas las reglas de diseño de la web». Elegido por la sesión del PC: **tocar la película de la caja avanza un gesto.** Detalle en la tabla de `web-experimental/LEEME.md`. Comprobado en Chrome sin ventana, en móvil y en escritorio: cada toque se para al final de su gesto (0,165 · 0,315 · 0,485 · 0,655 · 0,795 · 1) con el texto entero, y deslizar corta el avance. **No está en `docs/`.**
 - **Segundo experimento, 14:41,** pedido con las mismas palabras: **en la primera visita, «Ya lo tengo» también en el paso 05**, para no tener que bajar por las instrucciones de cerrar. Comprobado a 390 × 844, 390 × 664, 360 × 640 y 1440 × 900: se ve entero, lleva a `?reloj` y enseña el reloj; con el reloj ya visto no sale. **No está en `docs/`.**
+- **Tercer experimento, 14:45,** pedido con las mismas palabras: **tocar la película del reloj también avanza**, de texto en texto, y la portada dice «Desliza o toca». Comprobado a 390, 320 y 1440 px de ancho: para con cada texto entero (0,11 · 0,29 · 0,49 · 0,69 · 0,85 · 1) y el enlace «¿Cómo se abre la caja?» sigue llevando a la caja. **No está en `docs/`.** Sesión del Mac: `app.js` no está tocado; el código va al final de `caja.js` de la copia.
 
 ---
 

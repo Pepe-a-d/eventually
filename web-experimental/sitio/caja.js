@@ -287,3 +287,44 @@
     }
   }
 })();
+
+/* Tocar la película del reloj también avanza, de texto en texto, como la de la caja: quien acaba de
+   aprender a tocar en la caja lo va a intentar aquí. Deslizar sigue igual y corta el avance.
+   Cada parada es el centro del tramo de su texto, donde el texto está entero.
+   (Experimento del 27-nov-2026: solo en web-experimental/, no en la web publicada.) */
+(() => {
+  'use strict';
+  const stage = document.querySelector('[data-stage]');
+  if (!stage || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+  const rangos = Array.from(stage.querySelectorAll('[data-range]')).map((el) => el.dataset.range.split(',').map(Number));
+  if (!rangos.length) return;
+  const paradas = rangos.slice(1).map(([a, b], i, todos) => (i === todos.length - 1 ? 1 : (a + b) / 2));
+  const progress = () => {
+    const r = stage.getBoundingClientRect(), total = r.height - window.innerHeight;
+    return total <= 0 ? 0 : clamp(-r.top / total, 0, 1);
+  };
+  let avance = 0;
+  ['wheel', 'touchstart', 'keydown'].forEach((ev) => window.addEventListener(ev, () => { avance++; }, { passive: true }));
+  function irA(p) {
+    const top = stage.getBoundingClientRect().top + window.scrollY;
+    const total = stage.offsetHeight - window.innerHeight;
+    const y0 = window.scrollY, d = top + p * total - y0;
+    const dur = clamp(Math.abs(d) / window.innerHeight * 1300, 1400, 2600);
+    const t0 = performance.now(), id = ++avance;
+    const paso = (now) => {
+      if (id !== avance) return;
+      const t = clamp((now - t0) / dur, 0, 1);
+      const e = t < 0.5 ? 2 * t * t : 1 - Math.pow(2 - 2 * t, 2) / 2;
+      window.scrollTo({ top: y0 + d * e, behavior: 'instant' });
+      if (t < 1) requestAnimationFrame(paso);
+    };
+    requestAnimationFrame(paso);
+  }
+  stage.addEventListener('click', (e) => {
+    if (e.target.closest('a, button') || document.documentElement.dataset.motion === 'reduced') return;
+    const p = progress();
+    const siguiente = paradas.find((q) => q > p + 0.01);
+    if (siguiente !== undefined) irA(siguiente);
+  });
+})();
