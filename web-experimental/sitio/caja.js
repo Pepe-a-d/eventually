@@ -328,3 +328,36 @@
     if (siguiente !== undefined) irA(siguiente);
   });
 })();
+
+/* Mientras el tutorial de la caja está en pantalla, el teléfono no se apaga solo: quien lo sigue tiene las dos
+   manos en la caja y el bloqueo automático le apagaría la pantalla a mitad de un paso (como el «modo cocina»
+   de las webs de recetas). Se suelta al salir del tutorial, al cambiar de aplicación o tras 10 minutos sin
+   tocar la página; vuelve al tocar o deslizar. Donde el navegador no lo permite, no pasa nada.
+   (Experimento del 27-nov-2026: solo en web-experimental/, no en la web publicada.) */
+(() => {
+  'use strict';
+  const caja = document.querySelector('[data-caja]');
+  if (!caja || !('wakeLock' in navigator) || !('IntersectionObserver' in window)) return;
+  const QUIETO = 10 * 60 * 1000;
+  let candado = null, pidiendo = false, enPantalla = false, ultimo = Date.now();
+  const quiere = () => enPantalla && document.visibilityState === 'visible' && Date.now() - ultimo < QUIETO;
+  async function ajusta() {
+    if (quiere()) {
+      if (candado || pidiendo) return;
+      pidiendo = true;
+      try {
+        candado = await navigator.wakeLock.request('screen');
+        candado.addEventListener('release', () => { candado = null; });
+      } catch (_) { candado = null; }
+      pidiendo = false;
+      if (!quiere()) ajusta();
+    } else if (candado) {
+      const c = candado; candado = null;
+      try { await c.release(); } catch (_) {}
+    }
+  }
+  new IntersectionObserver((entries) => { enPantalla = entries.some((e) => e.isIntersecting); ajusta(); }).observe(caja);
+  document.addEventListener('visibilitychange', ajusta);
+  ['scroll', 'touchstart', 'click', 'keydown'].forEach((ev) => window.addEventListener(ev, () => { ultimo = Date.now(); if (!candado) ajusta(); }, { passive: true }));
+  setInterval(ajusta, 30 * 1000);
+})();
