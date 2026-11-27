@@ -420,3 +420,10 @@ Tres encargos de Pepe en la misma mañana. Va todo en una entrada.
 - En el PC: `C:\Users\pepea\Documents\FusionClaude\WatchBox\web-v2b\` (`ABRIR-WEB-V2B.bat`, `localhost:4351`) y `web-v2b-vista-previa.jpg`.
 - Todo sigue solo en local, a la espera del «sí» de Pepe para subir.
 
+### 27-nov-2026, 19:18 — Sesión del PC: Pepe prefiere la B (D-41)
+
+- Pepe: «me gusta más la B, cuando me lleguen todas las piezas te proporcionaré imagenes de mucha mayor calidad para que puedas hacer todo bien». Apuntado como D-41. `web-v2b/` es la que sigue; `web-v2/` se guarda.
+- Le dejé una lista de fotos para cuando tenga las piezas (en la respuesta de este turno). La más importante: el reloj montado con la esfera **sin agujas**, encuadrado igual que con agujas, porque la web dibuja las agujas en la hora de verdad.
+- No dijo si la B sustituirá a `docs/` ni cuándo llegan las piezas.
+- Todo sigue solo en local, a la espera de su «sí» para subir.
+

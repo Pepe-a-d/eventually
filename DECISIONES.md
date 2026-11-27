@@ -401,7 +401,7 @@ Reunidas por la sesión del PC a partir de los documentos de las dos sesiones. D
 - **Lo que propuso la sesión del PC y Pepe no contestó:** la caja justo después de la portada, porque Pablo llega con ella cerrada; que la animación cuente la caja v5 de verdad (funda, aro, puertas, el reloj sube), no una tapa; que la revelación sea el reloj con la hora de ese momento; y «Por si acaso» en el dorso del certificado. **Se hizo así.** Si no le vale, se cambia.
 - **Qué se descartó:** la dirección B.
 - **Pegas que se conocen:** son ya tres webs. Los dibujos del reloj son provisionales.
-- **Estado:** Hecha el 27-nov a las 18:55. Pepe no la ha visto.
+- **Estado:** Hecha el 27-nov a las 18:55. **La elección de la A queda superada por D-41: Pepe prefiere la B.** La carpeta `web-v2/` se guarda.
 
 
 ### D-40. Ver también la dirección B, «Monografía»
@@ -412,4 +412,14 @@ Reunidas por la sesión del PC a partir de los documentos de las dos sesiones. D
 - **Qué se descartó:** nada.
 - **Pegas que se conocen:** son cuatro webs. La B depende de las fotos y fotogramas de la web publicada; no hay fotos de detalle nuevas.
 - **Estado:** Hecha el 27-nov a las 19:10. Pepe no la ha visto.
+
+
+### D-41. La web nueva sigue la dirección B, «Monografía», y se rehará con fotos buenas
+- **Fecha:** 27-nov-2026, 19:15.
+- **Quién decide:** Pepe, después de ver las dos: «me gusta más la B, cuando me lleguen todas las piezas te proporcionaré imagenes de mucha mayor calidad para que puedas hacer todo bien».
+- **Decisión:** la web nueva sigue la B (`web-v2b/`). La A (`web-v2/`, D-39) se guarda pero no se sigue. Cuando Pepe tenga todas las piezas del reloj, mandará imágenes de mucha más calidad y con ellas se rehace la B.
+- **Qué llevó a ella:** le gusta más. No dijo por qué.
+- **Qué se descartó:** seguir con la A.
+- **Lo que no se sabe:** si la B sustituirá a la web publicada (`docs/`) o seguirá aparte. Ni cuándo llegan las piezas. Pepe no lo ha dicho.
+- **Estado:** Activa. Esperando las piezas y las fotos de Pepe.
 
