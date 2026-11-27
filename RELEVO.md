@@ -427,3 +427,9 @@ Tres encargos de Pepe en la misma mañana. Va todo en una entrada.
 - No dijo si la B sustituirá a `docs/` ni cuándo llegan las piezas.
 - Todo sigue solo en local, a la espera de su «sí» para subir.
 
+### 27-nov-2026, 20:25 — Sesión del PC: guía de pruebas con los ajustes en inglés
+
+- Pepe: «Rehaz el documento guia de pruebas y pon los settings en ingles para poder buscarlos en bambu mas facilmente, cuando lo hagas remplaza el archivo por el nuevo». Hecho en `caja/pruebas-v5/GUIA.md` y `00-GUIA-DE-PRUEBAS.pdf` (ahora 20 páginas). Solo cambian el apartado 1 (abrir el fichero y los ajustes) y las etiquetas de relleno de cada bandeja. Lo demás queda igual: el montaje, las pruebas y los dibujos.
+- Los ajustes van con su ruta en inglés (`Process` → `Strength` → `Wall loops`, etc.) y los botones también (`Arrange all objects`, `Slice plate`, `Preview`). Comprobados en la documentación y el foro de Bambu Lab, no en el PC de Pepe. El de `Elephant foot compensation` pasa de «activada» a un valor: 0.15 mm, el que suele venir.
+- **El PDF del PC no se ha podido cambiar**: estaba abierto en otro programa. Hay que cerrarlo y volver a copiarlo (`C:\Users\pepea\Documents\FusionClaude\WatchBox\pruebas-v5\00-GUIA-DE-PRUEBAS.pdf`).
+

@@ -1,6 +1,6 @@
 # Eventually · Guía de pruebas de la caja v5
 
-Escrita el 26 de noviembre de 2026 por la sesión del PC. Es la misma guía que `00-GUIA-DE-PRUEBAS.pdf`, que está en esta carpeta.
+Escrita el 26 de noviembre de 2026 por la sesión del PC. **Rehecha el 27 de noviembre: los ajustes y los botones de Bambu Studio van en inglés, tal como salen en el programa, para buscarlos fácil.** Es la misma guía que `00-GUIA-DE-PRUEBAS.pdf`, que está en esta carpeta.
 
 Esta carpeta sirve para **probar la caja por partes antes de imprimirla entera**. Son diez bandejas, numeradas en el orden en que conviene imprimirlas, y tres pruebas:
 
@@ -16,7 +16,7 @@ Cada prueba se monta con lo impreso hasta ese momento. **Después de cada una pu
 
 1. **Nada de esto se ha impreso todavía.** En el modelo todo encaja y nada se pisa, y cada paso de montaje de esta guía está comprobado en el modelo. Que funcione de verdad lo dirán las piezas: para eso son las pruebas.
 2. **Las medidas del reloj son supuestas.** Si el reloj acaba midiendo otra cosa, estas piezas no valdrán para la caja definitiva y habrá que repetirlas. Para decidir si las puertas te gustan (prueba 1) da igual. Para las pruebas 2 y 3, que entre las dos son casi toda la caja, **te ahorras plástico si mides antes el reloj** (las cinco medidas que te pedí). Tú decides el orden; la decisión D-15 (no imprimir la caja entera sin medir el reloj) sigue en pie.
-3. **No he abierto estos ficheros en Bambu Studio.** Los he comprobado con un programa (las mallas son cerradas, apoyan en la cama y caben en la bandeja), pero el laminado no está probado. Si Bambu Studio dice algo raro al abrir alguno, para y dímelo.
+3. **No he abierto estos ficheros en Bambu Studio.** Los he comprobado con un programa (las mallas son cerradas, apoyan en la cama y caben en la bandeja), pero el laminado no está probado. Los nombres de los ajustes y de los avisos son los de Bambu Studio en inglés, comprobados en su documentación y su foro, no en tu ordenador: según la versión, alguno puede estar en otro grupo; búscalo por el nombre. Si Bambu Studio dice algo raro al abrir alguno, para y dímelo.
 4. **Los ajustes de impresión son los que propongo, sin probar en esta caja.** Las horas y los gramos de cada bandeja no los sé: te los dirá el laminador.
 
 **Qué necesitas:** la impresora (Bambu Lab X1 Carbon), PLA (un solo color vale para todo; si usas el blanco y luego el reloj mide lo supuesto, las piezas sirven para la caja de verdad), un trozo de cartón de 50 × 59 mm, algo que pese unos 150 g y se pueda colgar (o el reloj), y un lápiz. **No hace falta pegamento, ni tornillos, ni imanes.** Todo el plástico de las diez bandejas, si fuera macizo, sería algo más de 1 kg; con el relleno que propongo será bastante menos.
@@ -25,39 +25,45 @@ Cada prueba se monta con lo impreso hasta ese momento. **Después de cada una pu
 
 ## 1. Cómo imprimir
 
+Los nombres en `este tipo de letra` son los de **Bambu Studio en inglés**, escritos tal cual. Si tienes el programa en español, la ruta es la misma; para ponerlo en inglés: `Preferences` (en español, Preferencias) → `Language` → `English`, y reinicia el programa. En la caja de búsqueda de los ajustes (la lupa de arriba del panel `Process`) puedes escribir el nombre en inglés y te lleva a él.
+
 ### 1.1 Abrir un fichero
 
-1. Abre **Bambu Studio** y arrastra el fichero (por ejemplo `01-puertas-bandeja-A.3mf`) a la ventana.
-2. Si avisa de que el fichero no es de Bambu Lab y que solo va a cargar la geometría, acepta: es lo esperado.
-3. Si pregunta si quieres cargarlo como un solo objeto con varias partes, di que **no**: así cada pieza queda suelta.
-4. Mira que las piezas estén **tumbadas como en el dibujo de la bandeja** (apartado 1.3). Ya vienen orientadas: **no las gires ni las voltees.** Si alguna se sale de la bandeja o se montan unas sobre otras, usa el botón de ordenar la bandeja; eso las mueve pero no las voltea.
-5. Pon los ajustes del apartado 1.2, lamina y, antes de imprimir, mira en la vista previa que **no haya puesto soportes**.
+1. Abre **Bambu Studio**, ve a la pestaña `Prepare` y arrastra el fichero (por ejemplo `01-puertas-bandeja-A.3mf`) a la ventana.
+2. Saldrá un aviso como `The 3mf is not from Bambu Lab, load geometry data only`. Acéptalo: es lo esperado (el fichero no viene de Bambu Studio y solo trae las piezas, sin ajustes).
+3. Si pregunta `Multi-part object detected` y si quieres cargarlo como un solo objeto con varias partes, di que **no** (`No`): así cada pieza queda suelta.
+4. Mira que las piezas estén **tumbadas como en el dibujo de la bandeja** (apartado 1.3). Ya vienen orientadas: **no las gires, no las voltees y no uses `Auto orient`.** Si alguna se sale de la bandeja o se montan unas sobre otras, usa `Arrange all objects` (tecla `A`): las mueve pero no las voltea.
+5. Pon los ajustes del apartado 1.2 y pulsa `Slice plate`. En la pestaña `Preview`, antes de imprimir, mira que **no haya soportes** (en la leyenda, `Support` no debe salir o debe estar a 0). Luego `Print plate`.
 
 ### 1.2 Ajustes (los mismos para todas)
 
-| Qué | Valor | Por qué |
-| --- | --- | --- |
-| Material | PLA | El de las probetas anteriores |
-| Boquilla y altura de capa | 0,4 mm y **0,2 mm** | Las holguras del modelo están medidas con probetas a 0,2 |
-| Soportes | **Ninguno** | Todas las piezas están pensadas para salir sin soportes. Dentro de las ranuras estorbarían |
-| Compensación del «pie de elefante» | Activada | Varias piezas encajan justo por la cara que toca la cama |
-| Paredes | 3 | Estimado |
-| Relleno | **15 %**, menos en las bandejas **01, 04 y 08**, que van **al 100 %** | Llevan las piezas pequeñas o que trabajan (puertas, pasadores, soporte, pestillos, satélites) |
+Los ajustes de `Process` se ponen en la pestaña `Global` (no en `Objects`), con el interruptor `Advanced` encendido para que salgan todos. Lo que no está en la tabla se deja como viene.
+
+| Dónde, en Bambu Studio | Ajuste | Valor | Por qué |
+| --- | --- | --- | --- |
+| Arriba a la izquierda, `Printer` | `Bambu Lab X1 Carbon 0.4 nozzle` | Boquilla de 0.4 | Con la que están medidas las holguras |
+| `Filament` | `Bambu PLA Basic` (o `Generic PLA`) | PLA | El de las probetas anteriores |
+| `Process` (el preajuste de arriba) | `0.20mm Standard @BBL X1C` | — | Parte de este y cambia solo lo de abajo |
+| `Process` → `Quality` → `Layer height` | `Layer height` | **0.2 mm** | Las holguras del modelo están medidas con probetas a 0,2 |
+| `Process` → `Quality` → `Precision` | `Elephant foot compensation` | **0.15 mm** (suele venir así; que no esté a 0) | Varias piezas encajan justo por la cara que toca la cama |
+| `Process` → `Strength` → `Walls` | `Wall loops` | **3** | Estimado |
+| `Process` → `Strength` → `Sparse infill` | `Sparse infill density` | **15 %**; en las bandejas **01, 04 y 08, 100 %** | Llevan las piezas pequeñas o que trabajan (puertas, pasadores, soporte, pestillos, satélites) |
+| `Process` → `Support` | `Enable support` | **Desmarcado** (sin soportes) | Todas las piezas están pensadas para salir sin soportes. Dentro de las ranuras estorbarían |
 
 ### 1.3 Las diez bandejas, en orden
 
 | Así tiene que verse | Qué es |
 | --- | --- |
-| <img src="figuras/bandeja-01.jpg" width="330"> | **`01-puertas-bandeja-A.3mf`** · relleno **100 %** · 22 mm de alto<br>Marco, las dos puertas, los dos pasadores y el tetón con pomo.<br>Las puertas van boca abajo: la cara que toca la cama es la que se verá. Los pasadores van tumbados sobre su cara plana. |
-| <img src="figuras/bandeja-02.jpg" width="330"> | **`02-puertas-bandeja-B.3mf`** · relleno 15 % · 11 mm de alto<br>Meseta, aro de las puertas y anillo.<br>La meseta tiene techos «en puente» de 10 a 12 mm: es normal que el laminador los marque. **Con esta ya puedes hacer la prueba 1.** |
-| <img src="figuras/bandeja-03.jpg" width="330"> | **`03-ascensor-plataforma.3mf`** · relleno 15 % · 25 mm de alto<br>La plataforma con su pedestal. |
-| <img src="figuras/bandeja-04.jpg" width="330"> | **`04-ascensor-soporte-y-pestillos.3mf`** · relleno **100 %** · 42 mm de alto<br>El soporte del reloj, **tumbado sobre un costado** (así el cojín sale sin soportes), y los dos pestillos. |
-| <img src="figuras/bandeja-05.jpg" width="330"> | **`05-ascensor-base.3mf`** · relleno 15 % · 96 mm de alto<br>La base con sus tres columnas. Es alta y las columnas son finas: imprímela con la puerta de la impresora cerrada. |
-| <img src="figuras/bandeja-06.jpg" width="330"> | **`06-ascensor-tubo.3mf`** · relleno 15 % · 99 mm de alto<br>El tubo. Las tres ranuras de dentro tienen forma de V para salir sin soportes. **Con esta ya puedes hacer la prueba 2.** |
-| <img src="figuras/bandeja-07.jpg" width="330"> | **`07-planetario-plato.3mf`** · relleno 15 % · 11 mm de alto<br>El plato. La espiral va contra la cama. |
-| <img src="figuras/bandeja-08.jpg" width="330"> | **`08-planetario-satelites-y-teton.3mf`** · relleno **100 %** · 9 mm de alto<br>Los seis satélites y el tetón normal (sin pomo). En la caja de verdad uno de los satélites es azul; para la prueba da igual. |
-| <img src="figuras/bandeja-09.jpg" width="330"> | **`09-planetario-rueda-central.3mf`** · relleno 15 % · 9 mm de alto<br>La rueda central, boca abajo. |
-| <img src="figuras/bandeja-10.jpg" width="330"> | **`10-planetario-bisel.3mf`** · relleno 15 % · 14 mm de alto<br>El bisel, boca abajo: la cara que toca la cama es la que se verá. **Con esta ya puedes hacer la prueba 3.** |
+| <img src="figuras/bandeja-01.jpg" width="330"> | **`01-puertas-bandeja-A.3mf`** · `Sparse infill density` **100 %** · 22 mm de alto<br>Marco, las dos puertas, los dos pasadores y el tetón con pomo.<br>Las puertas van boca abajo: la cara que toca la cama es la que se verá. Los pasadores van tumbados sobre su cara plana. |
+| <img src="figuras/bandeja-02.jpg" width="330"> | **`02-puertas-bandeja-B.3mf`** · `Sparse infill density` 15 % · 11 mm de alto<br>Meseta, aro de las puertas y anillo.<br>La meseta tiene techos «en puente» de 10 a 12 mm: es normal que el laminador los marque. **Con esta ya puedes hacer la prueba 1.** |
+| <img src="figuras/bandeja-03.jpg" width="330"> | **`03-ascensor-plataforma.3mf`** · `Sparse infill density` 15 % · 25 mm de alto<br>La plataforma con su pedestal. |
+| <img src="figuras/bandeja-04.jpg" width="330"> | **`04-ascensor-soporte-y-pestillos.3mf`** · `Sparse infill density` **100 %** · 42 mm de alto<br>El soporte del reloj, **tumbado sobre un costado** (así el cojín sale sin soportes), y los dos pestillos. |
+| <img src="figuras/bandeja-05.jpg" width="330"> | **`05-ascensor-base.3mf`** · `Sparse infill density` 15 % · 96 mm de alto<br>La base con sus tres columnas. Es alta y las columnas son finas: imprímela con la puerta de la impresora cerrada. |
+| <img src="figuras/bandeja-06.jpg" width="330"> | **`06-ascensor-tubo.3mf`** · `Sparse infill density` 15 % · 99 mm de alto<br>El tubo. Las tres ranuras de dentro tienen forma de V para salir sin soportes. **Con esta ya puedes hacer la prueba 2.** |
+| <img src="figuras/bandeja-07.jpg" width="330"> | **`07-planetario-plato.3mf`** · `Sparse infill density` 15 % · 11 mm de alto<br>El plato. La espiral va contra la cama. |
+| <img src="figuras/bandeja-08.jpg" width="330"> | **`08-planetario-satelites-y-teton.3mf`** · `Sparse infill density` **100 %** · 9 mm de alto<br>Los seis satélites y el tetón normal (sin pomo). En la caja de verdad uno de los satélites es azul; para la prueba da igual. |
+| <img src="figuras/bandeja-09.jpg" width="330"> | **`09-planetario-rueda-central.3mf`** · `Sparse infill density` 15 % · 9 mm de alto<br>La rueda central, boca abajo. |
+| <img src="figuras/bandeja-10.jpg" width="330"> | **`10-planetario-bisel.3mf`** · `Sparse infill density` 15 % · 14 mm de alto<br>El bisel, boca abajo: la cara que toca la cama es la que se verá. **Con esta ya puedes hacer la prueba 3.** |
 
 ## 2. Prueba 1: las puertas (bandejas 01 y 02)
 
