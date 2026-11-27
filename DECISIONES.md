@@ -390,5 +390,5 @@ Reunidas por la sesión del PC a partir de los documentos de las dos sesiones. D
 - **Qué llevó a ella:** probar los experimentos en el móvil fuera de casa. Pesa también que con `https` funcionan dos cosas que en `localhost` desde el móvil no se pueden ver: la pantalla que no se apaga (experimento 007) y el menú de compartir del fondo de pantalla (014).
 - **Qué se descartó:** Tailscale (más privado, solo sus aparatos, pero con cuenta y app en el PC y en el móvil) y abrirla solo con el mismo Wi-Fi (no sirve fuera de casa).
 - **Pegas que se conocen:** el enlace cambia cada vez que se abre; quien lo tenga puede ver la web, nota a Pablo incluida; solo funciona con el PC encendido y la ventana abierta (mientras está abierta, Windows no se duerme); Cloudflare no garantiza que estos enlaces sin cuenta estén siempre en pie. No se ha podido probar el enlace de verdad desde la sesión del PC: su red no llega a Cloudflare. Sí se probó todo lo demás con un programa de imitación.
-- **Estado:** Activa. Falta la primera prueba en el PC de Pepe.
+- **Estado:** Activa. Primera vez el 27-nov a las 15:39, arrancada por la sesión del PC con permiso de Pepe («te doy permiso para ejecutar comandos o utilizar el ordenador»): la descarga se comprobó bien, salió el enlace y la web se abrió por él, con `https`.
 

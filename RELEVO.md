@@ -401,4 +401,5 @@ Tres encargos de Pepe en la misma mañana. Va todo en una entrada.
 - Probado aquí con un programa de imitación: detecta el enlace, sirve la web con `no-store` y apunta el enlace en `ENLACE-A-DISTANCIA.txt`. El túnel de verdad no se ha podido probar: desde aquí no se llega a Cloudflare. Falta la primera prueba en el PC.
 - Si Pepe está fuera y pide el enlace, se puede leer `C:\Users\pepea\Documents\FusionClaude\WatchBox\web-experimental\ENLACE-A-DISTANCIA.txt` con el puente del PC.
 - Sigue pendiente su «sí» para subir lo de `web-experimental/` (ningún cambio toca `docs/`).
+- 15:39: Pepe no estaba en el PC y dio permiso para usarlo. La sesión del PC abrió `ABRIR-A-DISTANCIA.bat` con el control del ordenador (Explorador de archivos). Era la primera vez que se abría la copia en el PC, así que se crearon `sitio\` con los 14 paquetes y `cloudflared.exe`. Salió el enlace, y la página se abrió por él en el navegador de la app de Claude: cargan la página, la foto y el expositor, con `https` y la pantalla encendida disponible. **La ventana negra se ha quedado abierta en el PC:** si se cierra, o el PC se apaga o se reinicia, el enlace deja de valer.
 
