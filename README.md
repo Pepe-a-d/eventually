@@ -30,6 +30,7 @@ Para entender cómo se llegó hasta aquí:
 | Carpeta | Qué es | Estado |
 | --- | --- | --- |
 | `docs/` | **La web publicada.** GitHub obliga a que se llame `docs`. En el Mac era `site/` | Activa |
+| `web-experimental/` | Una copia de la web para probar mejoras sin publicarlas. Se abre en `localhost` (D-37) | Activa |
 | `web-fuentes/` | De dónde sale la web: fotos de las piezas, imágenes de la película, guion, prompts y herramientas | Activa |
 | `web-fuentes/tutorial-caja/` | El guion que genera los fotogramas del tutorial de la caja | Rehecho el 27-nov con la caja v5. El de la v4.1, en `v4.1/` |
 | `tarjeta/` | La tarjeta de autenticidad, lista para imprimir | Terminada, sin imprimir |

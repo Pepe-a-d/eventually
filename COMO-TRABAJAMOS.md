@@ -93,6 +93,7 @@ Lo que deje de valer se mueve a `caja/historico/` y se apunta en `ESTADO.md`. No
 - Lo mismo para el tutorial: `timeline` de `docs/frames/caja/manifest.json` y los `data-caja-range`.
 - `pelicula.py` rehace `docs/frames/d` y `docs/frames/m`. No toca `docs/frames/caja`.
 - Servidor de prueba: `python3 -m http.server 4319 -d docs`.
+- **Las mejoras experimentales de la web no se hacen en `docs/`:** se hacen en `web-experimental/sitio/`, que no se publica, y Pepe las mira en `localhost` (`web-experimental/LEEME.md`). Pasan a `docs/` cuando él dice que valen (D-37).
 
 ## 11. Cada máquina
 

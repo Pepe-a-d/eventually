@@ -370,3 +370,15 @@ Reunidas por la sesión del PC a partir de los documentos de las dos sesiones. D
 - **Qué no se sabe:** todo lo del apartado 6 del reporte.
 - **Estado:** Hecha el 25-nov. La auditoría da 0 fallos; el programa de la sesión del Mac, ninguno. **Falta la revisión de la sesión del Mac, que no ha visto nada de esto.**
 
+
+### D-37. La web publicada se guarda, y las mejoras se prueban antes en una copia
+- **Fecha:** 27-nov-2026, 14:18.
+- **Quién decide:** Pepe. Sus palabras: «Guarda la web como esta ahora. Y crea una nueva carpeta con una copia de la web que vaya a poder abrir el local host para pedirte mejoras experimentales que no quiero que vayan a la version real hasta que lo tenga claro».
+- **Decisión:**
+  1. La web tal como estaba publicada el 27-nov a las 14:18 (commit `d16e457`) queda guardada con la etiqueta de git `web-guardada-2026-11-27`.
+  2. Hay una copia de la web en `web-experimental/sitio/`, que no se publica y se abre en `localhost`. **Las mejoras experimentales se hacen ahí. No pasan a `docs/`, que es la web de verdad, hasta que Pepe diga que una le vale.**
+- **Qué llevó a ella:** esa mañana el tutorial de la caja se rehízo con la v5 y Pepe lo fue corrigiendo sobre la web ya publicada, en tres rondas (tamaño de la caja, ritmo y textos). Cada cambio salía a la web de verdad antes de que él lo viera. Si pesó eso, no lo dijo.
+- **Qué se descartó:** nada. No se le ofreció otra forma (una rama de git, por ejemplo): pidió una carpeta.
+- **Pegas que se conocen:** son dos copias de la web y pueden separarse sin que nadie se dé cuenta; `diff -rq docs web-experimental/sitio` dice en qué. Lo que se arregle en una y valga para las dos hay que llevarlo a la otra a mano.
+- **Estado:** Activa. Cómo se usa, en `web-experimental/LEEME.md`.
+

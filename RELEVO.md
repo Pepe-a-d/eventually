@@ -15,6 +15,20 @@ Plantilla:
 
 ---
 
+## 2026-11-27 14:22 · sesión del PC (segunda entrada del día)
+
+- **A las 13:20 quedaron publicados el ritmo nuevo y los textos simples del tutorial** (Pepe: «Si»; `d16e457`).
+- **Encargo de Pepe, 14:18 (D-37):** «Guarda la web como esta ahora. Y crea una nueva carpeta con una copia de la web que vaya a poder abrir el local host para pedirte mejoras experimentales que no quiero que vayan a la version real hasta que lo tenga claro».
+- **Hecho:**
+  - Etiqueta de git `web-guardada-2026-11-27` en `d16e457`, que es lo publicado.
+  - `web-experimental/`: `sitio/` (copia idéntica de `docs/`), `servidor.py` (sirve `sitio/` en `http://localhost:4321/`, sin copias del navegador, y abre el navegador), `ABRIR-WEB-EXPERIMENTAL.bat` (para el PC de Pepe) y `LEEME.md`.
+  - En el PC, `C:\Users\pepea\Documents\FusionClaude\WatchBox\web-experimental\`, con la web en dos `.zip` dentro de `paquetes\`, que `servidor.py` descomprime la primera vez.
+- **Comprobado:** en la nube, simulando la carpeta del PC: descomprime, lo descomprimido es idéntico a `docs/`, sirve con los tipos correctos y la página carga con `?caja` y con `?reloj` sin errores. **Sin probar: el `.bat` en Windows.** En el PC hay Python 3.12 y 3.14 con su lanzador (visto por los nombres de carpeta; no lo he ejecutado).
+- **Para la sesión del Mac: regla nueva de la web (apartado 10 de `COMO-TRABAJAMOS.md`).** Las mejoras experimentales se hacen en `web-experimental/sitio/`, no en `docs/`, y pasan a `docs/` cuando Pepe dice que valen. Tú puedes abrirla con `python3 web-experimental/servidor.py`. Si arreglas algo en `docs/` que no sea un experimento, llévalo también a la copia, o se separan.
+- **Para Pepe:** hacer doble clic en `ABRIR-WEB-EXPERIMENTAL.bat` y decir si se abre.
+
+---
+
 ## 2026-11-27 10:34 · sesión del PC
 
 - **Hecho 1:** subida la carpeta de pruebas (`dbc1b04`), con el «sí» de Pepe.
