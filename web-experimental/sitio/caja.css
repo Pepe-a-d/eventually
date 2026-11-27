@@ -95,3 +95,8 @@
   color: var(--ink);
 }
 .despues__link::after { content: "→"; margin-left: 0.75em; color: var(--blue); }
+
+/* Primera visita: «Ya lo tengo» también en el paso 05, cuando el reloj ya está fuera: no hace falta
+   bajar por las instrucciones de cerrar para llegar al resto. Experimento del 27-nov-2026. */
+.caja__ya { display: none; }
+[data-mode="caja"] .caja__ya { display: inline-block; align-self: flex-start; margin-top: 1.2rem; }
