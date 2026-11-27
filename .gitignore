@@ -4,3 +4,6 @@ __pycache__/
 node_modules/
 .claude/scheduled_tasks.lock
 web-experimental/paquetes/
+web-experimental/cloudflared.exe
+web-experimental/cloudflared.exe.parcial
+web-experimental/ENLACE-A-DISTANCIA.txt

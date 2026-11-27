@@ -382,3 +382,13 @@ Reunidas por la sesión del PC a partir de los documentos de las dos sesiones. D
 - **Pegas que se conocen:** son dos copias de la web y pueden separarse sin que nadie se dé cuenta; `diff -rq docs web-experimental/sitio` dice en qué. Lo que se arregle en una y valga para las dos hay que llevarlo a la otra a mano.
 - **Estado:** Activa. Cómo se usa, en `web-experimental/LEEME.md`.
 
+
+### D-38. La web experimental se mira a distancia con un enlace temporal desde el PC, sin GitHub
+- **Fecha:** 27-nov-2026, 15:33.
+- **Quién decide:** Pepe. Sus palabras: «Ahora quiero que lo publiques hosteando desde el PC para poder probarlo a distancia pero no lo quiero en Github todavia». Entre tres formas, eligió «Enlace temporal» (la recomendada por la sesión del PC), y con eso dio permiso para descargar `cloudflared.exe` en su PC.
+- **Decisión:** la copia de `web-experimental/sitio/` se sirve desde el PC de Pepe y Cloudflare le da un enlace `https://….trycloudflare.com` («Quick Tunnel», sin cuenta). Se abre con `web-experimental/ABRIR-A-DISTANCIA.bat`, que usa `a_distancia.py`. La primera vez descarga cloudflared 2026.11.2 de la página oficial de Cloudflare en GitHub (55 MB) y comprueba su huella sha256 antes de usarlo. Nada se sube a GitHub y `docs/` no cambia.
+- **Qué llevó a ella:** probar los experimentos en el móvil fuera de casa. Pesa también que con `https` funcionan dos cosas que en `localhost` desde el móvil no se pueden ver: la pantalla que no se apaga (experimento 007) y el menú de compartir del fondo de pantalla (014).
+- **Qué se descartó:** Tailscale (más privado, solo sus aparatos, pero con cuenta y app en el PC y en el móvil) y abrirla solo con el mismo Wi-Fi (no sirve fuera de casa).
+- **Pegas que se conocen:** el enlace cambia cada vez que se abre; quien lo tenga puede ver la web, nota a Pablo incluida; solo funciona con el PC encendido y la ventana abierta (mientras está abierta, Windows no se duerme); Cloudflare no garantiza que estos enlaces sin cuenta estén siempre en pie. No se ha podido probar el enlace de verdad desde la sesión del PC: su red no llega a Cloudflare. Sí se probó todo lo demás con un programa de imitación.
+- **Estado:** Activa. Falta la primera prueba en el PC de Pepe.
+

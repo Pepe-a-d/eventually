@@ -27,6 +27,10 @@ Para saber en qué se diferencia la copia de lo publicado: `diff -rq docs web-ex
 
 La carpeta del PC lleva además `paquetes/`: ficheros `.zip` que `servidor.py` descomprime sobre `sitio/` la primera vez que los ve (apunta los ya hechos en `paquetes/aplicados.txt`). Así llegó la primera copia, en dos partes, y así pueden llegar cambios grandes, como unos fotogramas nuevos. `paquetes/` no está en el repositorio.
 
+## A distancia (D-38)
+
+Para mirar la copia desde el móvil fuera de casa: en el PC, doble clic en `ABRIR-A-DISTANCIA.bat`. Abre la misma copia y pide a Cloudflare un enlace `https://….trycloudflare.com` («Quick Tunnel», sin cuenta), que sale en la ventana y queda apuntado en `ENLACE-A-DISTANCIA.txt`. La primera vez descarga `cloudflared.exe` (versión 2026.11.2, 55 MB) y comprueba su huella. El enlace cambia cada vez, lo puede abrir quien lo tenga y deja de valer al cerrar la ventana. Mientras la ventana está abierta, el PC no se duerme. No sube nada a GitHub. Lo hace `a_distancia.py`, que usa `servidor.py`. `cloudflared.exe` y `ENLACE-A-DISTANCIA.txt` no están en el repositorio.
+
 ## Experimentos
 
 Lo que hay en `sitio/` y no está en la web publicada. Cuando uno pase a `docs/` o se deshaga, se dice aquí.

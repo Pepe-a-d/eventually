@@ -394,3 +394,11 @@ Tres encargos de Pepe en la misma mañana. Va todo en una entrada.
 - Probado en Chrome sin pantalla a 390 × 844, 320 × 640 y 1440 × 900: el botón cabe y se descarga la imagen (1170 × 2532, 720 × 1440 y 1290 × 2796), sin errores. El menú de compartir del móvil no se ha podido probar.
 - En el PC: `paquetes/014-experimento-fondo-de-pantalla.zip` y `experimental-fondo-de-pantalla-muestra.png`.
 - Sigue pendiente el «sí» de Pepe para subir la etiqueta `web-guardada-2026-11-27`, `web-experimental/` y los experimentos (ninguno toca `docs/`).
+
+### 27-nov-2026, 15:38 — Sesión del PC: la web experimental, a distancia (D-38)
+
+- Pepe quiere probar la copia experimental fuera de casa sin subirla a GitHub. Eligió un enlace temporal de Cloudflare. Hecho: `web-experimental/ABRIR-A-DISTANCIA.bat` y `a_distancia.py`, ya copiados a su PC. Explicado en `web-experimental/LEEME.md`, apartado «A distancia».
+- Probado aquí con un programa de imitación: detecta el enlace, sirve la web con `no-store` y apunta el enlace en `ENLACE-A-DISTANCIA.txt`. El túnel de verdad no se ha podido probar: desde aquí no se llega a Cloudflare. Falta la primera prueba en el PC.
+- Si Pepe está fuera y pide el enlace, se puede leer `C:\Users\pepea\Documents\FusionClaude\WatchBox\web-experimental\ENLACE-A-DISTANCIA.txt` con el puente del PC.
+- Sigue pendiente su «sí» para subir lo de `web-experimental/` (ningún cambio toca `docs/`).
+
