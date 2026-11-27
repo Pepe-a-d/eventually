@@ -739,3 +739,8 @@ ol { list-style: none; }
 }
 .giro__pista::before { content: "↔"; margin-right: 0.6em; color: var(--blue); letter-spacing: 0; }
 
+
+/* «Fondo de pantalla», al lado de «Escúchalo» y con su estilo (caja.js). Experimento del 27-nov-2026. */
+.fondo { margin-left: 1.6rem; }
+@media (max-width: 33rem) { .fondo { display: table; margin: 0.3rem auto 0; } }   /* en el móvil va debajo, centrado */
+.fondo[aria-busy="true"] { opacity: 0.55; cursor: progress; }

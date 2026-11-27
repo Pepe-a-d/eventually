@@ -387,3 +387,10 @@ Tres encargos de Pepe en la misma mañana. Va todo en una entrada.
   - `caja/BRIEF-v5.md` y `caja/resultados-probetas.md` están copiados sin tocar. Sus rutas son las de antes: `contexto.md`, `frase-v3.json` y lo demás de la v4 están ahora en `caja/historico/`.
 - **A medias y pendiente:** lo recoge la entrada de arriba, que la sustituye.
 - `caja/historico/contexto.md` no está puesto al día. Su papel lo hacen ahora `ESTADO.md` y `DECISIONES.md`.
+
+### 27-nov-2026, 15:32 — Sesión del PC: experimento 014, «Fondo de pantalla»
+
+- Pepe pidió otra vez un único elemento «showroom experimental y moderno … Think outside of the box». Hecho en `web-experimental/sitio/` (no en `docs/`): botón «Fondo de pantalla» que genera una imagen de la pantalla de bloqueo con el reloj sin agujas, para que la hora del teléfono haga de agujas. Detalle en `web-experimental/LEEME.md`, tabla «Experimentos».
+- Probado en Chrome sin pantalla a 390 × 844, 320 × 640 y 1440 × 900: el botón cabe y se descarga la imagen (1170 × 2532, 720 × 1440 y 1290 × 2796), sin errores. El menú de compartir del móvil no se ha podido probar.
+- En el PC: `paquetes/014-experimento-fondo-de-pantalla.zip` y `experimental-fondo-de-pantalla-muestra.png`.
+- Sigue pendiente el «sí» de Pepe para subir la etiqueta `web-guardada-2026-11-27`, `web-experimental/` y los experimentos (ninguno toca `docs/`).

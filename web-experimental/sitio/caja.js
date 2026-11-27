@@ -463,3 +463,102 @@
   escena.addEventListener('pointercancel', suelta);
 })();
 
+
+/* «Fondo de pantalla»: la foto del reloj no tiene agujas (las dibuja la página), así que de fondo de la pantalla
+   de bloqueo la hora del propio teléfono queda encima de la esfera y hace de agujas. La imagen se hace en el
+   momento, a la medida de la pantalla de quien lo pulsa: el papel, el reloj sin agujas y «Más o menos.» con la
+   letra de la esfera. En el móvil se abre el menú de compartir (ahí está «Guardar imagen»); si no, se descarga.
+   Se prepara antes de pulsar, al acercarse el botón, porque el menú de compartir solo se abre justo al tocar.
+   Experimento del 27-nov-2026. */
+(() => {
+  const boton = document.querySelector('[data-fondo]');
+  if (!boton || !window.HTMLCanvasElement) return;
+  const NOMBRE = 'eventually-fondo.png';
+  let listo = null;          // promesa del fichero
+
+  const medida = () => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 3);
+    let w = Math.round(Math.min(screen.width, screen.height) * dpr);
+    let h = Math.round(Math.max(screen.width, screen.height) * dpr);
+    const movil = matchMedia('(pointer: coarse)').matches && h / w > 1.5;
+    if (!movil) { w = 1290; h = 2796; }                      // en el ordenador, la de un móvil grande
+    const k = Math.max(Math.min(1, 1290 / w, 2796 / h), 720 / w);   // ni más grande que eso, ni borrosa
+    return { w: Math.round(w * k), h: Math.round(h * k) };
+  };
+
+  const carga = (src) => new Promise((ok, mal) => { const im = new Image(); im.onload = () => ok(im); im.onerror = mal; im.src = src; });
+
+  const dibuja = async () => {
+    const foto = await carga('img/reloj.webp');
+    try { await document.fonts.load('100px "Reenie Beanie"'); await document.fonts.load('600 20px "Instrument Sans"'); } catch (e) { /* letra de repuesto */ }
+    const { w, h } = medida();
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const x = c.getContext('2d');
+
+    // el papel: el mismo blanco de la pared de la foto, para que no se vea dónde acaba
+    const m = document.createElement('canvas'); m.width = 8; m.height = 8;
+    const mx = m.getContext('2d'); mx.drawImage(foto, 0, 0, 60, 60, 0, 0, 8, 8);
+    const d = mx.getImageData(0, 0, 8, 8).data; let r = 0, g = 0, b = 0;
+    for (let i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; }
+    const papel = `rgb(${Math.round(r / 64)} ${Math.round(g / 64)} ${Math.round(b / 64)})`;
+    x.fillStyle = papel; x.fillRect(0, 0, w, h);
+
+    // el reloj, en una capa aparte que se deshace por arriba y por abajo, como en la página
+    const fw = w * 1.08, fh = fw * foto.height / foto.width;
+    const cy = h * 0.22;                                     // el centro de la esfera, donde suele ir la hora
+    const top = cy - fh * 0.497, left = (w - fw) / 2 + fw * (0.5 - 0.494);
+    const capa = document.createElement('canvas'); capa.width = w; capa.height = h;
+    const cx = capa.getContext('2d');
+    cx.drawImage(foto, left, top, fw, fh);
+    cx.globalCompositeOperation = 'destination-in';
+    const y0 = Math.max(0, top), y1 = top + fh;
+    const gr = cx.createLinearGradient(0, y0, 0, y1);
+    gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(0.10, '#000'); gr.addColorStop(0.84, '#000'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    cx.fillStyle = gr; cx.fillRect(0, 0, w, h);
+    x.drawImage(capa, 0, 0);
+
+    // «Más o menos.», con la tinta de la esfera
+    x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+    x.fillStyle = '#1F3FA8';
+    x.font = `${Math.round(w * 0.15)}px "Reenie Beanie", "Bradley Hand", cursive`;
+    x.save(); x.translate(w / 2, h * 0.71); x.rotate(-1.5 * Math.PI / 180); x.fillText('Más o menos.', 0, 0); x.restore();
+    x.fillStyle = 'rgba(21, 23, 28, 0.42)';
+    x.font = `600 ${Math.round(w * 0.024)}px "Instrument Sans", system-ui, sans-serif`;
+    if ('letterSpacing' in x) x.letterSpacing = `${Math.round(w * 0.006)}px`;
+    x.fillText('EVENTUALLY · LATE EDITION · 1 OF 1', w / 2, h * 0.75);
+
+    const blob = await new Promise((ok) => c.toBlob(ok, 'image/png'));
+    if (!blob) throw new Error('sin imagen');
+    return new File([blob], NOMBRE, { type: 'image/png' });
+  };
+
+  const prepara = () => { if (!listo) { listo = dibuja(); listo.catch(() => { listo = null; }); } return listo; };
+
+  const baja = (f) => {
+    const url = URL.createObjectURL(f), a = document.createElement('a');
+    a.href = url; a.download = NOMBRE; document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+  };
+
+  let fichero = null;
+  const usa = (f) => {
+    const movil = matchMedia('(pointer: coarse)').matches;
+    if (movil && navigator.canShare && navigator.canShare({ files: [f] })) {
+      navigator.share({ files: [f], title: 'Eventually' }).catch((e) => { if (e && e.name !== 'AbortError') baja(f); });
+    } else baja(f);
+  };
+  boton.addEventListener('click', () => {
+    if (fichero) { usa(fichero); return; }                   // ya hecha: se comparte en el mismo toque
+    boton.setAttribute('aria-busy', 'true');
+    prepara().then((f) => { fichero = f; usa(f); }).catch(() => {}).finally(() => boton.removeAttribute('aria-busy'));
+  });
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => {
+      if (!es.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      const hazla = () => prepara().then((f) => { fichero = f; }).catch(() => {});
+      if ('requestIdleCallback' in window) requestIdleCallback(hazla, { timeout: 2000 }); else setTimeout(hazla, 400);
+    }, { rootMargin: '60% 0px' });
+    io.observe(boton);
+  }
+})();
