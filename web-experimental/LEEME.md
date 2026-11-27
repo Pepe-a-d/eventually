@@ -26,3 +26,12 @@ Para saber en qué se diferencia la copia de lo publicado: `diff -rq docs web-ex
 ## En el PC
 
 La carpeta del PC lleva además `paquetes/`: ficheros `.zip` que `servidor.py` descomprime sobre `sitio/` la primera vez que los ve (apunta los ya hechos en `paquetes/aplicados.txt`). Así llegó la primera copia, en dos partes, y así pueden llegar cambios grandes, como unos fotogramas nuevos. `paquetes/` no está en el repositorio.
+
+## Experimentos
+
+Lo que hay en `sitio/` y no está en la web publicada. Cuando uno pase a `docs/` o se deshaga, se dice aquí.
+
+| Fecha | Qué | Ficheros | Estado |
+| --- | --- | --- | --- |
+| 27-nov, 14:32 | **Tocar la película de la caja avanza un gesto.** La página baja sola (de 1,4 a 2,6 s) hasta que el gesto termina y se para ahí, con su texto entero. Deslizar sigue igual y corta el avance. El aviso del principio pasa de «Desliza» a «Desliza o toca», y en el ordenador el puntero es una mano sobre la película. Pedido por Pepe: «Realiza un único cambio en la web que mejore la experiencia del usuario manteniendo todas las reglas de diseño»; lo eligió la sesión del PC, porque quien sigue el tutorial tiene la caja en las manos | `caja.js` (v=2), `caja.css` (v=6), `index.html` | En prueba. En el PC llegó como `paquetes/003-experimento-tocar-para-avanzar.zip` |
+

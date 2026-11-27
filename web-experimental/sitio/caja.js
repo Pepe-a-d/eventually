@@ -240,6 +240,39 @@
       boot();
     }
 
+    /* Tocar la película avanza un gesto: la página baja sola hasta que el gesto termina y se para ahí,
+       con su texto entero. Es para quien sigue las instrucciones con la caja en las manos.
+       Deslizar sigue funcionando igual, y deslizar o tocar de nuevo corta el avance automático.
+       (Experimento del 27-nov-2026: solo en web-experimental/, no en la web publicada.) */
+    const paradas = [];
+    for (let i = 1; i < timeline.length; i++) {
+      if (timeline[i][1] !== timeline[i - 1][1]) paradas.push(timeline[i][0] > 0.95 ? 1 : timeline[i][0] + 0.005);
+    }
+    let avance = 0;
+    const corta = () => { avance++; };
+    ['wheel', 'touchstart', 'keydown'].forEach((ev) => window.addEventListener(ev, corta, { passive: true }));
+    function irA(p) {
+      const top = stage.getBoundingClientRect().top + window.scrollY;
+      const total = stage.offsetHeight - window.innerHeight;
+      const y0 = window.scrollY, d = top + p * total - y0;
+      const dur = clamp(Math.abs(d) / window.innerHeight * 1300, 1400, 2600);     // un gesto, algo más de un segundo
+      const t0 = performance.now(), id = ++avance;
+      const paso = (now) => {
+        if (id !== avance) return;
+        const t = clamp((now - t0) / dur, 0, 1);
+        const e = t < 0.5 ? 2 * t * t : 1 - Math.pow(2 - 2 * t, 2) / 2;
+        window.scrollTo({ top: y0 + d * e, behavior: 'instant' });
+        if (t < 1) requestAnimationFrame(paso);
+      };
+      requestAnimationFrame(paso);
+    }
+    stage.addEventListener('click', (e) => {
+      if (e.target.closest('a, button')) return;
+      const p = progress();
+      const siguiente = paradas.find((q) => q > p + 0.01);
+      if (siguiente !== undefined) irA(siguiente);
+    });
+
     applySections(0);
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver((entries) => {

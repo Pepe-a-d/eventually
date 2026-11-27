@@ -26,6 +26,7 @@ Plantilla:
 - **Comprobado:** en la nube, simulando la carpeta del PC: descomprime, lo descomprimido es idéntico a `docs/`, sirve con los tipos correctos y la página carga con `?caja` y con `?reloj` sin errores. **Sin probar: el `.bat` en Windows.** En el PC hay Python 3.12 y 3.14 con su lanzador (visto por los nombres de carpeta; no lo he ejecutado).
 - **Para la sesión del Mac: regla nueva de la web (apartado 10 de `COMO-TRABAJAMOS.md`).** Las mejoras experimentales se hacen en `web-experimental/sitio/`, no en `docs/`, y pasan a `docs/` cuando Pepe dice que valen. Tú puedes abrirla con `python3 web-experimental/servidor.py`. Si arreglas algo en `docs/` que no sea un experimento, llévalo también a la copia, o se separan.
 - **Para Pepe:** hacer doble clic en `ABRIR-WEB-EXPERIMENTAL.bat` y decir si se abre.
+- **Primer experimento, 14:32.** Pepe: «En experimental: Realiza un único cambio en la web que mejore la experiencia del usuario manteniendo todas las reglas de diseño de la web». Elegido por la sesión del PC: **tocar la película de la caja avanza un gesto.** Detalle en la tabla de `web-experimental/LEEME.md`. Comprobado en Chrome sin ventana, en móvil y en escritorio: cada toque se para al final de su gesto (0,165 · 0,315 · 0,485 · 0,655 · 0,795 · 1) con el texto entero, y deslizar corta el avance. **No está en `docs/`.**
 
 ---
 

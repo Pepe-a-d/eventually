@@ -59,6 +59,10 @@
   .caja__steps i { width: 1.6rem; }
 }
 
+/* Tocar la película avanza un gesto (caja.js): en el ordenador, la mano lo dice. */
+.caja .stage__sticky { cursor: pointer; }
+[data-motion="reduced"] .caja .stage__sticky { cursor: auto; }
+
 /* Sin movimiento o sin JavaScript: el contador sobra. */
 [data-motion="reduced"] .caja__steps,
 .no-js .caja__steps { display: none; }
