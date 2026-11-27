@@ -645,3 +645,12 @@ ol { list-style: none; }
    Experimento del 27-nov-2026. */
 [data-stage] .stage__sticky { cursor: pointer; }
 [data-motion="reduced"] [data-stage] .stage__sticky { cursor: auto; }
+
+/* Portada: dos atajos, uno debajo de otro, a la derecha de «Desliza»: cómo se abre la caja y, para las
+   visitas de después, qué hacer si el reloj se ha parado (lleva a «Por si acaso», con la hora justo detrás).
+   Experimento del 27-nov-2026. */
+.hero__foot { display: grid; grid-template-columns: 1fr auto; column-gap: 1rem; row-gap: 1.5rem; align-items: center; }
+.hero__foot .hero__hint { grid-row: span 2; }
+.hero__foot .hero__box { justify-self: end; }
+#uso { scroll-margin-top: 0.5rem; }
+
