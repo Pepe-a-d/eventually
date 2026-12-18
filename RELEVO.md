@@ -443,3 +443,12 @@ Tres encargos de Pepe en la misma mañana. Va todo en una entrada.
 - 02:59: Pepe pidió quitar «Por si acaso» y «Son las… Más o menos.» (D-44). Quitados de `index.html`, `app.js` (`startClock`, `setupLights` y `litTheme`), `styles.css` (`.notes`, `.watch`, `.hand`, `.lights` y el modo a oscuras) y `sw.js` (`core-v6`). Borrada `docs/img/reloj.webp`, que ya no usa nada de `docs/`. Probado sin errores en móvil y escritorio, y actualizada la vista previa privada.
 - 03:01: Pepe: «haz commit en pages en la que esta publicada». **Subido a `main` (`e7b7df4`)**, con los 23 commits que había en local desde el 27-nov. GitHub Pages lo publicó sin errores («pages build and deployment»: success). La web publicada ya no tiene la caja, ni «Por si acaso», ni la hora. La etiqueta `web-guardada-2026-11-27` sigue solo en local: no se pidió.
 
+- 03:10: Pepe: «Cuando deslizo la primera parte con el título va como a trompicones, se siente lagueada, arréglalo». He encontrado cuatro causas y las he arreglado en `docs/app.js` (`?v=12`), `docs/styles.css` (`?v=10`) y `docs/sw.js` (`core-v7`):
+  - (1) El título iba pegado al dedo sin suavizar mientras la imagen sí se suavizaba. Ahora imagen, textos y aguja usan un único progreso suavizado por tiempo, igual a 60 y a 120 Hz.
+  - (2) Al esconderse la barra del móvil, `resize` rehacía el lienzo entero. Ahora solo lo rehace si cambia de tamaño de verdad.
+  - (3) Antes solo se precargaban 14 fotogramas y el primer movimiento usa 0→24. Ahora se precarga el primer movimiento entero más 4 (29).
+  - (4) `--progress` se escribía en la raíz en cada fotograma y las secciones se escribían todas siempre. Ahora la aguja se gira directamente y solo se escribe lo que cambia. La rayita de «Desliza» ahora se anima con `transform`, sin repintar.
+  - Medido con el móvil simulado (CPU ×4), en el primer 7 % de la historia: pintado 36 ms → 1 ms, estilos 132 → 64 ms, el peor fotograma 21 → 17 ms.
+  - Probado sin errores ni 404 en móvil y en escritorio. Vista previa privada actualizada (`1797559653-343d`).
+  - **Commit local, sin subir:** le pregunto a Pepe si lo subo; subir publica la web.
+  - Sin comprobar en un móvil real.

@@ -105,6 +105,14 @@
     let current = 0;
     let lastDrawn = -1;
     let running = false;
+    let smooth = -1;          // progreso suavizado: imagen y textos van con el mismo
+    let lastT = 0;
+    const sticky = stage.querySelector('.stage__sticky') || canvas;
+    const hand = document.querySelector('.turn__hand');
+    const sectionData = sections.map((el) => {
+      const [a, b] = el.dataset.range.split(',').map(Number);
+      return { el, a, b, p: '', inside: null };
+    });
 
     const ctx = canvas.getContext('2d', { alpha: false });
     let cw = 0;
@@ -113,6 +121,9 @@
     function sizeCanvas() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2); // a 3x cuesta 9 veces más y no se nota
       const rect = canvas.getBoundingClientRect();
+      // En el móvil la barra de direcciones se esconde al empezar a deslizar y eso
+      // avisa de «cambio de tamaño». Si el lienzo mide lo mismo, no se rehace (daba un tirón).
+      if (Math.round(rect.width * dpr) === canvas.width && Math.round(rect.height * dpr) === canvas.height) return;
       cw = rect.width;
       ch = rect.height;
       canvas.width = Math.round(cw * dpr);
@@ -172,10 +183,17 @@
 
     /* ---------- del scroll al fotograma ---------- */
 
+    // Las medidas de la historia se toman una vez (y al cambiar de tamaño),
+    // no en cada fotograma.
+    let stageTop = 0;
+    let stageTotal = 1;
+    function measure() {
+      stageTop = stage.getBoundingClientRect().top + window.scrollY;
+      stageTotal = stage.offsetHeight - sticky.offsetHeight;
+    }
+
     function progress() {
-      const rect = stage.getBoundingClientRect();
-      const total = rect.height - window.innerHeight;
-      return total <= 0 ? 0 : clamp(-rect.top / total, 0, 1);
+      return stageTotal <= 0 ? 0 : clamp((window.scrollY - stageTop) / stageTotal, 0, 1);
     }
 
     // La película no avanza a ritmo fijo: cada pieza llega en un tramo corto de
@@ -193,34 +211,46 @@
       return timeline[timeline.length - 1][1];
     }
 
+    // Solo se toca lo que ha cambiado: escribir en todas las secciones y en la
+    // raíz de la página en cada fotograma obligaba a recalcular la página entera.
     function applySections(p) {
-      sections.forEach((el) => {
-        const [a, b] = el.dataset.range.split(',').map(Number);
-        const local = clamp((p - a) / Math.max(b - a, 0.0001), 0, 1);
-        const inside = p >= a && p <= b;
-        el.style.setProperty('--p', local.toFixed(4));
-        el.style.setProperty('--in', inside ? 1 : 0);
-        if (el.dataset.active !== String(inside)) {
-          el.dataset.active = String(inside);
-          el.style.pointerEvents = inside ? 'auto' : 'none'; // el texto invisible no debe comerse los toques
-          // ni quedarse con el foco del teclado (el enlace de la portada, cuando ya no se ve)
-          el.querySelectorAll('a, button').forEach((x) => { x.tabIndex = inside ? 0 : -1; });
+      for (const d of sectionData) {
+        const local = clamp((p - d.a) / Math.max(d.b - d.a, 0.0001), 0, 1).toFixed(4);
+        const inside = p >= d.a && p <= d.b;
+        if (local !== d.p) {
+          d.p = local;
+          d.el.style.setProperty('--p', local);
         }
-      });
+        if (inside !== d.inside) {
+          d.inside = inside;
+          d.el.style.setProperty('--in', inside ? 1 : 0);
+          d.el.dataset.active = String(inside);
+          d.el.style.pointerEvents = inside ? 'auto' : 'none'; // el texto invisible no debe comerse los toques
+          // ni quedarse con el foco del teclado (el enlace de la portada, cuando ya no se ve)
+          d.el.querySelectorAll('a, button').forEach((x) => { x.tabIndex = inside ? 0 : -1; });
+        }
+      }
+      if (hand) hand.style.transform = `rotate(${(p * 360).toFixed(2)}deg)`;
     }
 
-    function tick() {
+    // El dedo marca a dónde ir; imagen y textos llegan ahí con suavidad y a la vez.
+    // El suavizado va por tiempo, no por fotograma: igual en pantallas de 60 y de 120 Hz.
+    function tick(now) {
       const p = progress();
-      target = frameAt(p);
-      current += (target - current) * 0.16;
-      if (Math.abs(target - current) < 0.01) current = target;
+      const dt = lastT ? Math.min(now - lastT, 64) : 16.7;
+      lastT = now;
+      if (smooth < 0) smooth = p;
+      smooth += (p - smooth) * (1 - Math.pow(1 - 0.16, dt / 16.7));
+      if (Math.abs(p - smooth) < 0.00005) smooth = p;
+      target = frameAt(smooth);
+      current = target;
       draw(Math.round(current));
-      applySections(p);
-      root.style.setProperty('--progress', p.toFixed(4));
-      if (Math.abs(target - current) > 0.01) {
+      applySections(smooth);
+      if (smooth !== p) {
         requestAnimationFrame(tick);
       } else {
         running = false;
+        lastT = 0;
       }
     }
 
@@ -278,8 +308,10 @@
 
     async function boot() {
       const gen = ++generation;
+      lastDrawn = -1;
       sizeCanvas();
 
+      measure();
       await loadFrame(0, gen);                     // una imagen cuanto antes
       if (gen !== generation) return;
       if (!frames[0]) {
@@ -291,7 +323,10 @@
       matchPaper(frames[0]);
       draw(0);
 
-      const head = Math.max(6, Math.round(frameCount * 0.12));
+      // Antes de enseñar la película se cargan los fotogramas del primer movimiento
+      // entero (antes eran menos y, al deslizar pronto, saltaba de uno a otro).
+      const firstMove = timeline.find(([, f]) => f > 0);
+      const head = Math.min(frameCount, Math.max(6, Math.round(frameCount * 0.12), (firstMove ? firstMove[1] : 0) + 4));
       await runQueue(Array.from({ length: head }, (_, i) => i), 6, gen);
       if (gen !== generation) return;
 
@@ -328,6 +363,7 @@
           return;
         }
         sizeCanvas();
+        measure();
         schedule();
       }, 200);
     });

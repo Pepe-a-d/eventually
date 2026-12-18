@@ -40,7 +40,6 @@
 
   --gutter: clamp(1.4rem, 6vw, 2.5rem);
   --screens: 9;              /* largo de la historia, en pantallas */
-  --progress: 0;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -130,7 +129,7 @@ ol { list-style: none; }
 .turn__ring { fill: none; stroke: color-mix(in srgb, var(--ink) 16%, transparent); stroke-width: 1; }
 .turn__hand {
   transform-origin: 24px 24px;
-  transform: rotate(calc(var(--progress) * 360deg));
+  transform: rotate(0deg);                 /* app.js la gira al deslizar */
   stroke: var(--blue);
   stroke-width: 1.6;
   stroke-linecap: round;
@@ -251,12 +250,23 @@ ol { list-style: none; }
   display: block;
   width: 1px;
   height: 2.2rem;
-  background: linear-gradient(var(--blue), var(--blue)) no-repeat top / 100% 45%, var(--rule);
+  position: relative;
+  overflow: hidden;
+  background: var(--rule);
+}
+/* La rayita azul baja moviéndose, sin repintar en cada fotograma */
+.hero__hint i::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 45%;
+  background: var(--blue);
+  transform: translate3d(0, -100%, 0);
   animation: hint 2.2s cubic-bezier(0.6, 0, 0.3, 1) infinite;
 }
 @keyframes hint {
-  0% { background-position: 0 -120%, 0 0; }
-  100% { background-position: 0 220%, 0 0; }
+  0% { transform: translate3d(0, -100%, 0); }
+  100% { transform: translate3d(0, 222%, 0); }
 }
 
 /* Pie de la portada: «Desliza» */
@@ -503,7 +513,7 @@ ol { list-style: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hand--s, .hero__hint i { animation: none; }
+  .hero__hint i::after { animation: none; }
   body { transition: none; }
 }
 
