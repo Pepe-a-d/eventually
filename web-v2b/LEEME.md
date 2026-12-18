@@ -2,7 +2,9 @@
 
 La otra dirección de la web nueva: la B, «Monografía», como el libro de un estudio de arquitectura. Pepe eligió primero la A (`web-v2/`, D-39) y luego pidió ver también esta: «Haz ahora la B para ver como quedaria» (D-40). Va **aparte**: no toca `docs/`, `web-experimental/` ni `web-v2/`. No se publica.
 
-Conserva los nombres, los colores y las letras de la web publicada. Usa sus fotos y sus fotogramas: la película del reloj (`docs/frames/`) y la de la caja v5 (`docs/frames/caja/`). En el repositorio no se copian: `servidor.py` los lee de `docs/frames/`. En el PC van dentro del paquete (solo los pequeños, `m`).
+Conserva los nombres, los colores y las letras de la web publicada. Usa sus fotos y sus fotogramas: la película del reloj (`docs/frames/m`, que `servidor.py` lee de ahí) y la de la caja v5. **Desde el 18-dic, la de la caja está copiada en `sitio/frames/caja/`** (solo el tamaño `m`), porque se quitó de la web publicada (D-42). En el PC van las dos dentro del paquete.
+
+Se puede ver también como artefacto privado de Claude (solo Pepe): «Eventually · web B «Monografía»». La A, igual: «Eventually · web A «Plano 1 de 1»».
 
 ## Cómo se abre
 
