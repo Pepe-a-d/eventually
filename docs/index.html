@@ -22,30 +22,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Eventually">
-<script>
-/* Primera visita: solo las instrucciones de la caja, para no enseñar el reloj antes
-   de tiempo. El reloj sale cuando se pulsa «Ya lo tengo» o en cualquier visita hecha
-   más de 15 minutos después de la primera (recargar antes no lo enseña).
-   Para probar: ?caja vuelve a la primera visita y ?reloj va directo al reloj. */
-(function (d) {
-  d.classList.remove('no-js');
-  var OPEN = 'eventually:abierta', FIRST = 'eventually:primera', WAIT = 15 * 60 * 1000;
-  var q = location.search, forced = /[?&]reloj\b/.test(q), seen = forced;
-  try {
-    var s = localStorage;
-    if (/[?&]caja\b/.test(q)) { s.removeItem(OPEN); s.removeItem(FIRST); }
-    if (forced) s.setItem(OPEN, '1');
-    var t = Number(s.getItem(FIRST)) || 0;
-    if (!t) { t = Date.now(); s.setItem(FIRST, String(t)); }
-    seen = seen || s.getItem(OPEN) === '1' || Date.now() - t > WAIT;
-  } catch (e) {}
-  if (!seen) d.setAttribute('data-mode', 'caja');
-})(document.documentElement);
-</script>
+<script>document.documentElement.classList.remove('no-js');</script>
 <link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/reenie-beanie.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=7">
-<link rel="stylesheet" href="caja.css?v=5">
+<link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
 
@@ -86,7 +66,6 @@
             <p class="ink hero__tagline">Llegará. Cuando llegue.</p>
             <div class="hero__foot">
               <p class="hero__hint"><span>Desliza</span><i aria-hidden="true"></i></p>
-              <a class="hero__box" href="#caja">¿Cómo se abre la caja?</a>
             </div>
           </div>
         </section>
@@ -170,76 +149,6 @@
     </ol>
   </section>
 
-  <!-- ====== La caja: cómo se abre. Segunda película, también con el scroll (caja.js, caja.css) ====== -->
-  <div class="caja" id="caja" data-caja>
-    <div class="stage">
-      <div class="stage__sticky">
-        <canvas class="stage__canvas" data-caja-canvas aria-hidden="true" role="presentation"></canvas>
-        <img class="poster-fallback" src="frames/caja/poster.webp" width="720" height="900" loading="lazy" decoding="async" alt="La caja abierta: las dos puertas de pie y, entre ellas, el reloj arriba sobre su soporte.">
-        <div class="stage__scrim" aria-hidden="true"></div>
-
-        <p class="caja__steps" aria-hidden="true">
-          <i style="--a:0.04;--b:0.16"></i><i style="--a:0.19;--b:0.31"></i><i style="--a:0.34;--b:0.48"></i><i style="--a:0.51;--b:0.65"></i><i style="--a:0.68;--b:0.79"></i>
-        </p>
-
-        <div class="overlays">
-
-          <section class="section section--caja-intro" data-caja-range="0,0.04">
-            <p class="section__eyebrow">La caja</p>
-            <h2 class="section__title">Se abre <em>girando.</em></h2>
-            <p class="section__body">Sin llave ni botones.</p>
-            <p class="hero__hint caja__hint"><span>Desliza</span><i aria-hidden="true"></i></p>
-          </section>
-
-          <section class="section" data-caja-range="0.045,0.185">
-            <p class="section__eyebrow"><b>01</b> La funda</p>
-            <h2 class="section__title">Quita <em>la funda.</em></h2>
-            <p class="section__body">Tira hacia arriba.</p>
-          </section>
-
-          <section class="section" data-caja-range="0.195,0.335">
-            <p class="section__eyebrow"><b>02</b> El aro</p>
-            <h2 class="section__title">Gira <em>el aro.</em></h2>
-            <p class="section__body">Hacia la derecha. Al principio no pasa nada.</p>
-          </section>
-
-          <section class="section" data-caja-range="0.345,0.505">
-            <p class="section__eyebrow"><b>03</b> Las puertas</p>
-            <h2 class="section__title">Sigue <em>girando.</em></h2>
-            <p class="section__body">Las puertas se abren solas.</p>
-          </section>
-
-          <section class="section" data-caja-range="0.515,0.675">
-            <p class="section__eyebrow"><b>04</b> El reloj</p>
-            <h2 class="section__title">Hasta <em>el tope.</em></h2>
-            <p class="section__body">El reloj sube.</p>
-          </section>
-
-          <section class="section" data-caja-range="0.685,0.815">
-            <p class="section__eyebrow"><b>05</b> Fuera</p>
-            <h2 class="section__title">Cógelo.</h2>
-            <p class="section__body">Sale con su soporte.</p>
-          </section>
-
-          <section class="section section--final" data-caja-range="0.825,1">
-            <p class="section__eyebrow">Para cerrar</p>
-            <h2 class="section__title">Lo mismo, <em>al revés.</em></h2>
-            <p class="section__body">Mete el soporte, gira hacia la izquierda y pon la funda.</p>
-          </section>
-
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Solo en la primera visita: la puerta al resto de la página -->
-  <section class="sheet despues" aria-labelledby="despues-t">
-    <p class="sheet__eyebrow">Cuando esté abierta</p>
-    <h2 class="sheet__title" id="despues-t">Esto sigue. <span class="ink">Luego.</span></h2>
-    <p class="sheet__lede">Hay una segunda parte. Ábrela con el reloj ya en la mano.</p>
-    <a class="despues__link" href="?reloj">Ya lo tengo</a>
-  </section>
-
   <section class="sheet sheet--now" data-now-section aria-labelledby="ahora-t">
     <!-- La foto del reloj sin agujas, con las tres agujas dibujadas encima y en hora -->
     <div class="watch" data-clock>
@@ -304,7 +213,6 @@
 
 </main>
 
-<script src="app.js?v=9" defer></script>
-<script src="caja.js?v=1" defer></script>
+<script src="app.js?v=10" defer></script>
 </body>
 </html>

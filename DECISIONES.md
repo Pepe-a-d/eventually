@@ -423,3 +423,13 @@ Reunidas por la sesión del PC a partir de los documentos de las dos sesiones. D
 - **Lo que no se sabe:** si la B sustituirá a la web publicada (`docs/`) o seguirá aparte. Ni cuándo llegan las piezas. Pepe no lo ha dicho.
 - **Estado:** Activa. Esperando las piezas y las fotos de Pepe.
 
+
+### D-42. La web publicada deja de enseñar la caja
+- **Fecha:** 18-dic-2026, 02:49.
+- **Quién decide:** Pepe: «Quiero que quites lo de la caja», hablando de la web publicada.
+- **Decisión:** se quita de `docs/` el tutorial de cómo se abre la caja (`caja.js`, `caja.css`, `frames/caja/`), la primera visita que solo enseñaba la caja y escondía el reloj (con «Esto sigue. Luego.» / «Ya lo tengo» y `?caja` / `?reloj`), y el atajo «¿Cómo se abre la caja?» de la portada. Quien entra ve la web entera desde el principio. Se queda la imagen de la vista previa del enlace, que es la caja cerrada. Lo interpretó así la sesión del PC: si Pepe quería quitar menos, se cambia.
+- **Qué llevó a ella:** No consta.
+- **Qué se descartó:** nada.
+- **Pegas que se conocen:** sin la primera visita, quien escanee el NFC verá el reloj antes de abrir la caja. Quien ya tenga la web guardada en el móvil verá la versión nueva en cuanto tenga conexión (el `sw.js` pasa a `eventually-core-v5`).
+- **Estado:** Hecho en local el 18-dic a las 02:55. **Sin publicar: espera el «sí» de Pepe.**
+

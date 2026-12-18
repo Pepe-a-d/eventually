@@ -433,3 +433,10 @@ Tres encargos de Pepe en la misma mañana. Va todo en una entrada.
 - Los ajustes van con su ruta en inglés (`Process` → `Strength` → `Wall loops`, etc.) y los botones también (`Arrange all objects`, `Slice plate`, `Preview`). Comprobados en la documentación y el foro de Bambu Lab, no en el PC de Pepe. El de `Elephant foot compensation` pasa de «activada» a un valor: 0.15 mm, el que suele venir.
 - **El PDF del PC no se ha podido cambiar**: estaba abierto en otro programa. Hay que cerrarlo y volver a copiarlo (`C:\Users\pepea\Documents\FusionClaude\WatchBox\pruebas-v5\00-GUIA-DE-PRUEBAS.pdf`).
 
+### 18-dic-2026, 02:55 — Sesión del PC: fuera la caja de la web publicada (D-42)
+
+- Pepe preguntó las medidas del NFC: etiqueta de Ø 25 mm, en un rebaje de Ø 26 × 0,4 mm por dentro del techo de la funda (`caja_piezas_v5.py`). No consta su grosor; se lo pregunté.
+- Después: «Quiero que quites lo de la caja», en la web publicada. Quitados de `docs/`: tutorial, primera visita, «Ya lo tengo» y el atajo de la portada. Cambian `index.html`, `app.js` (sale el `return` de la primera visita), `styles.css` (sale `.hero__box`) y `sw.js` (pasa a `core-v5` y deja de guardar lo de la caja). Se borran `caja.js`, `caja.css` y `frames/caja/` (13 MB).
+- Probado en Chrome sin ventana, en móvil y en escritorio: sin errores ni ficheros que falten, y la película del reloj y el resto funcionan.
+- **Sin subir.** Subir `main` publica esto y además los 19 commits del 27-nov que siguen en local (`web-experimental/`, `web-v2/`, `web-v2b/`, la guía de pruebas, los papeles). Se lo pregunté a Pepe.
+

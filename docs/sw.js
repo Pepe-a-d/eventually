@@ -6,20 +6,16 @@
      y después se sirven siempre de la copia. Su dirección lleva la versión de la
      película, así que al rehacerla se descargan de nuevo. */
 
-const CORE = 'eventually-core-v4';
+const CORE = 'eventually-core-v5';
 const FRAMES = 'eventually-frames-';
 const CORE_FILES = [
   './',
   'index.html',
   'styles.css',
   'app.js',
-  'caja.css',
-  'caja.js',
   'app.webmanifest',
   'poster.jpg',
   'frames/manifest.json',
-  'frames/caja/manifest.json',
-  'frames/caja/poster.webp',
   'img/reloj.webp',
   'img/icon-180.png',
   'img/icon-192.png',
