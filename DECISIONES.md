@@ -442,3 +442,12 @@ Reunidas por la sesión del PC a partir de los documentos de las dos sesiones. D
 - **Qué se descartó:** seguir con la B (D-41) o con la A (D-39).
 - **Estado:** Activa. La web sin la caja aún no está publicada: espera el «sí» de Pepe. Se la enseñé en un artefacto privado de Claude («Eventually · la web sin la caja (vista previa)»).
 
+
+### D-44. Fuera «Por si acaso» y «Son las… Más o menos.» de la web
+- **Fecha:** 18-dic-2026, 02:59.
+- **Quién decide:** Pepe: «Quita la seccion de por si acaso, y la de son las... mas o menos».
+- **Decisión:** se quitan de `docs/` las instrucciones «Por si acaso» y la parte del reloj con la hora de verdad. Con esta última se van también el botón «Apagar la luz» y la foto del reloj sin agujas (`img/reloj.webp`). La web queda así: la película del reloj, la ficha, la nota y el pie. El texto «Señalan la hora. Más o menos.» de la película se queda.
+- **Qué llevó a ella:** No consta.
+- **Qué se descartó:** nada.
+- **Estado:** Hecho en local. **Sin publicar: espera el «sí» de Pepe.** El `sw.js` pasa a `eventually-core-v6`.
+

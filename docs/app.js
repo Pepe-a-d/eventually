@@ -17,34 +17,8 @@
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const themeMeta = document.querySelector('meta[name="theme-color"]');
-  let litTheme = themeMeta?.getAttribute('content') || '#ECEEF0';   // color de la barra del navegador con la luz encendida
 
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
-
-  /* ---------- la hora de verdad ---------- */
-
-  function startClock() {
-    const clock = document.querySelector('[data-clock]');
-    const label = document.querySelector('[data-now]');
-    if (!clock || !label) return;
-
-    const now = new Date();
-    const s = now.getSeconds() + now.getMilliseconds() / 1000;
-    clock.style.setProperty('--s', (s * 6).toFixed(2)); // el barrido lo sigue el CSS
-
-    const update = () => {
-      const d = new Date();
-      const h = d.getHours();
-      const m = d.getMinutes();
-      clock.style.setProperty('--m', ((m + d.getSeconds() / 60) * 6).toFixed(2));
-      clock.style.setProperty('--h', (((h % 12) + m / 60) * 30).toFixed(2));
-      if (reduced) clock.style.setProperty('--s', d.getSeconds() * 6); // sin barrido: salta cada 5 s
-      const mm = String(m).padStart(2, '0');
-      label.textContent = h === 1 ? `Es la 1:${mm}.` : `Son las ${h}:${mm}.`;
-    };
-    update();
-    setInterval(update, 5000);
-  }
 
   /* ---------- sin película: página normal ---------- */
 
@@ -73,30 +47,6 @@
     setInterval(update, 10000);
   }
 
-  /* ---------- apagar la luz: solo brillan las agujas ---------- */
-
-  function setupLights() {
-    const btn = document.querySelector('[data-lights-toggle]');
-    const section = document.querySelector('[data-now-section]');
-    if (!btn) return;
-    const set = (off) => {
-      if (off) root.dataset.lights = 'off';
-      else delete root.dataset.lights;
-      btn.setAttribute('aria-pressed', String(off));
-      btn.textContent = off ? 'Encender la luz' : 'Apagar la luz';
-      themeMeta?.setAttribute('content', off ? '#090A0C' : litTheme);
-    };
-    btn.addEventListener('click', () => set(root.dataset.lights !== 'off'));
-    // La luz vuelve sola al salir de esta parte: la película no está hecha para verse a oscuras.
-    if (section) {
-      window.addEventListener('scroll', () => {
-        if (root.dataset.lights !== 'off') return;
-        const rect = section.getBoundingClientRect();
-        if (rect.bottom < 0 || rect.top > window.innerHeight) set(false);
-      }, { passive: true });
-    }
-  }
-
   /* ---------- la nota se escribe renglón a renglón al llegar a ella ---------- */
 
   function setupNote() {
@@ -121,8 +71,6 @@
 
   startLate();
 
-  startClock();
-  setupLights();
   setupNote();
 
   if (reduced) {
@@ -217,8 +165,7 @@
         if (luma > 205) {                          // solo si de verdad es papel claro
           const color = `rgb(${r} ${g} ${b})`;
           root.style.setProperty('--paper-film', color);
-          litTheme = color;
-          if (root.dataset.lights !== 'off') themeMeta?.setAttribute('content', color);
+          themeMeta?.setAttribute('content', color);
         }
       } catch (_) { /* si no se puede leer, se queda el color por defecto */ }
     }

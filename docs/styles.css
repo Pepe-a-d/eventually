@@ -379,121 +379,6 @@ ol { list-style: none; }
   padding-top: 0.28rem;
 }
 
-.notes {
-  display: grid;
-  gap: 2rem clamp(2rem, 6vw, 4rem);
-  counter-reset: nota;
-}
-@media (min-width: 640px) { .notes { grid-template-columns: 1fr 1fr; } }
-.notes li { counter-increment: nota; }
-.notes li::before {
-  content: counter(nota);
-  display: block;
-  font-family: var(--hand);
-  font-size: 2.2rem;
-  line-height: 0.9;
-  color: var(--blue);
-  margin-bottom: 0.2rem;
-}
-.notes h3 {
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: 1.5rem;
-  line-height: 1.15;
-  margin-bottom: 0.4rem;
-}
-.notes p { color: var(--ink-soft); max-width: 34ch; }
-
-/* La hora de verdad: la foto del reloj sin agujas y, encima, las tres agujas en marcha */
-.sheet--now { text-align: center; }
-.sheet--now .sheet__title { margin-bottom: 0.6rem; }
-
-.watch {
-  position: relative;
-  width: min(25rem, 88vw);
-  margin: 0 auto 1.25rem;
-  /* el brazalete y los bordes de la foto se deshacen en el papel */
-  -webkit-mask-image:
-    linear-gradient(to bottom, transparent 0, #000 15%, #000 85%, transparent 100%),
-    linear-gradient(to right, transparent 0, #000 6%, #000 95%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to bottom, transparent 0, #000 15%, #000 85%, transparent 100%),
-    linear-gradient(to right, transparent 0, #000 6%, #000 95%, transparent 100%);
-  mask-composite: intersect;
-}
-.watch__img { display: block; width: 100%; height: auto; transition: filter 0.9s ease; }
-.watch__hands { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-
-.hand { filter: drop-shadow(2px 4px 2.5px rgb(20 22 30 / 0.3)); }
-.hand--h { transform: rotate(calc(var(--h, 276) * 1deg)); }
-.hand--m { transform: rotate(calc(var(--m, 72) * 1deg)); }
-.hand--s {
-  transform: rotate(calc(var(--s, 48) * 1deg));
-  animation: sweep 60s linear infinite;
-}
-@keyframes sweep {
-  from { transform: rotate(calc(var(--s, 48) * 1deg)); }
-  to { transform: rotate(calc(var(--s, 48) * 1deg + 360deg)); }
-}
-.steel { fill: url(#acero); }
-.steel-cap { fill: #c9ccd1; stroke: #5d6168; stroke-width: 1; }
-.lume { fill: #FBFBF6; transition: fill 0.9s ease; }
-.azul { fill: #1F3FA8; transition: fill 0.9s ease; }
-.azul-eje { fill: #14297A; }
-
-/* Apagar la luz */
-.lights {
-  margin-top: 1.5rem;
-  padding: 0.7rem 0.15rem 0.45rem;
-  background: none;
-  border: 0;
-  border-bottom: 1px solid var(--rule);
-  font: 500 0.72rem var(--sans);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-  cursor: pointer;
-}
-.lights::before {
-  content: "";
-  display: inline-block;
-  width: 0.55em;
-  height: 0.55em;
-  margin-right: 0.75em;
-  border-radius: 50%;
-  background: var(--blue);
-  vertical-align: 0.05em;
-  transition: background-color 0.9s ease, box-shadow 0.9s ease;
-}
-
-:root[data-lights="off"] {
-  --paper: #090A0C;
-  --ink: #E6E8EC;
-  --ink-soft: #868A93;
-  --rule: #24262B;
-  --blue: #8EA6FF;
-}
-.sheet *, .foot, .foot * { transition: color 0.9s ease, border-color 0.9s ease; }
-:root[data-lights="off"] .watch__img { filter: brightness(0.085) saturate(0.4); }
-/* a oscuras el papel de la foto no debe dibujar un rectángulo: solo queda el reloj */
-:root[data-lights="off"] .watch {
-  -webkit-mask-image: radial-gradient(ellipse 50% 47% at 50% 50%, #000 58%, transparent 100%);
-  -webkit-mask-composite: source-over;
-  mask-image: radial-gradient(ellipse 50% 47% at 50% 50%, #000 58%, transparent 100%);
-  mask-composite: add;
-}
-:root[data-lights="off"] .hand { filter: none; }
-:root[data-lights="off"] .steel { fill: #131417; }
-:root[data-lights="off"] .steel-cap { fill: #131417; stroke: #0B0C0E; }
-:root[data-lights="off"] .azul { fill: #0B1230; }
-:root[data-lights="off"] .azul-eje { fill: #070B1F; }
-:root[data-lights="off"] .lume {
-  fill: var(--lume);
-  filter: drop-shadow(0 0 3px var(--lume)) drop-shadow(0 0 11px rgb(120 255 190 / 0.6));
-}
-:root[data-lights="off"] .lights::before { background: var(--lume); box-shadow: 0 0 9px var(--lume); }
-
 /* La nota: se escribe renglón a renglón cuando llega a la pantalla */
 .sheet--note { display: flex; justify-content: center; }
 .note {
@@ -619,7 +504,7 @@ ol { list-style: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .hand--s, .hero__hint i { animation: none; }
-  body, .watch__img, .lume, .azul { transition: none; }
+  body { transition: none; }
 }
 
 [data-motion="reduced"] .hero__tagline,

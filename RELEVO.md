@@ -440,4 +440,5 @@ Tres encargos de Pepe en la misma mañana. Va todo en una entrada.
 - Probado en Chrome sin ventana, en móvil y en escritorio: sin errores ni ficheros que falten, y la película del reloj y el resto funcionan.
 - **Sin subir.** Subir `main` publica esto y además los 19 commits del 27-nov que siguen en local (`web-experimental/`, `web-v2/`, `web-v2b/`, la guía de pruebas, los papeles). Se lo pregunté a Pepe.
 - 02:56: Pepe vio las dos webs experimentales en artefactos privados de Claude y decidió: «me quedo con la original sin la caja» (D-43). Le hice otra vista previa privada con `docs/` tal como está en local (sin la caja). `sw.js` y `img/enlace.jpg` no van en la vista previa: los artefactos no admiten service workers. Las webs A y B se guardan.
+- 02:59: Pepe pidió quitar «Por si acaso» y «Son las… Más o menos.» (D-44). Quitados de `index.html`, `app.js` (`startClock`, `setupLights` y `litTheme`), `styles.css` (`.notes`, `.watch`, `.hand`, `.lights` y el modo a oscuras) y `sw.js` (`core-v6`). Borrada `docs/img/reloj.webp`, que ya no usa nada de `docs/`. Probado sin errores en móvil y escritorio, y actualizada la vista previa privada.
 

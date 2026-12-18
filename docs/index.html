@@ -25,7 +25,7 @@
 <script>document.documentElement.classList.remove('no-js');</script>
 <link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/reenie-beanie.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=8">
+<link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
 
@@ -126,68 +126,6 @@
     </dl>
   </section>
 
-  <section class="sheet" aria-labelledby="uso-t">
-    <p class="sheet__eyebrow">Instrucciones</p>
-    <h2 class="sheet__title" id="uso-t">Por si acaso.</h2>
-    <ol class="notes">
-      <li>
-        <h3>Si se ha parado</h3>
-        <p>Sin llevarlo aguanta unas 41 horas. Si se para no pasa nada: gira la corona hacia delante unas treinta vueltas, sin sacarla, y póntelo. Tu muñeca hace el resto.</p>
-      </li>
-      <li>
-        <h3>Para ponerlo en hora</h3>
-        <p>Saca la corona hasta el segundo clic y gírala. En el primero no pasa nada: es normal. La aguja azul se para mientras tanto: es el único momento en que espera a alguien.</p>
-      </li>
-      <li>
-        <h3>Si adelanta o atrasa</h3>
-        <p>Es mecánico: puede irse unos segundos al día, a veces medio minuto. Ponlo en hora de vez en cuando. O no.</p>
-      </li>
-      <li>
-        <h3>Agua</h3>
-        <p>Lluvia y lavarse las manos, sí. Ducha, piscina y mar, no: está montado a mano y no ha pasado prueba de presión.</p>
-      </li>
-    </ol>
-  </section>
-
-  <section class="sheet sheet--now" data-now-section aria-labelledby="ahora-t">
-    <!-- La foto del reloj sin agujas, con las tres agujas dibujadas encima y en hora -->
-    <div class="watch" data-clock>
-      <img class="watch__img" src="img/reloj.webp" width="900" height="1170" alt="El reloj Eventually, con las agujas marcando la hora de ahora mismo." loading="lazy" decoding="async">
-      <svg class="watch__hands" viewBox="0 0 900 1170" aria-hidden="true">
-        <defs>
-          <linearGradient id="acero" x1="0" x2="1" y1="0" y2="0">
-            <stop offset="0" stop-color="#4b4f56"/>
-            <stop offset="0.22" stop-color="#d9dce0"/>
-            <stop offset="0.5" stop-color="#f4f5f6"/>
-            <stop offset="0.78" stop-color="#b9bdc3"/>
-            <stop offset="1" stop-color="#43474e"/>
-          </linearGradient>
-        </defs>
-        <g transform="translate(444.6 582)">
-          <g class="hand hand--h">
-            <rect class="steel" x="-9" y="-178" width="18" height="232" rx="1.5"/>
-            <rect class="lume" x="-3.6" y="-162" width="7.2" height="80" rx="0.8"/>
-          </g>
-          <g class="hand hand--m">
-            <rect class="steel" x="-7.5" y="-268" width="15" height="316" rx="1.5"/>
-            <rect class="lume" x="-3" y="-254" width="6" height="152" rx="0.8"/>
-          </g>
-          <circle class="steel-cap" r="15"/>
-          <g class="hand hand--s">
-            <path class="azul" d="M-1.4 -270 L1.4 -270 L1.4 -236 L12 -204 L1.4 -204 L1.4 0 L3.6 62 L11 119 L-11 119 L-3.6 62 L-1.4 0 L-1.4 -204 L-12 -204 L-1.4 -236 Z"/>
-            <path class="lume lume--tip" d="M0 -230 L7.6 -207.5 L-7.6 -207.5 Z"/>
-            <circle class="azul" cy="60" r="8.5"/>
-            <circle class="azul" r="11.5"/>
-            <circle class="azul-eje" r="2.6"/>
-          </g>
-        </g>
-      </svg>
-    </div>
-    <h2 class="sheet__title" id="ahora-t"><span data-now>Son las 9:12.</span> <span class="ink">Más o menos.</span></h2>
-    <p class="sheet__lede">Por si el tuyo se ha parado.</p>
-    <button class="lights" type="button" data-lights-toggle aria-pressed="false">Apagar la luz</button>
-  </section>
-
   <!-- La nota, escrita con la letra de la esfera -->
   <section class="sheet sheet--note" aria-label="Nota de Pepe">
     <div class="note ink" data-note>
@@ -213,6 +151,6 @@
 
 </main>
 
-<script src="app.js?v=10" defer></script>
+<script src="app.js?v=11" defer></script>
 </body>
 </html>
