@@ -439,4 +439,5 @@ Tres encargos de Pepe en la misma mañana. Va todo en una entrada.
 - Después: «Quiero que quites lo de la caja», en la web publicada. Quitados de `docs/`: tutorial, primera visita, «Ya lo tengo» y el atajo de la portada. Cambian `index.html`, `app.js` (sale el `return` de la primera visita), `styles.css` (sale `.hero__box`) y `sw.js` (pasa a `core-v5` y deja de guardar lo de la caja). Se borran `caja.js`, `caja.css` y `frames/caja/` (13 MB).
 - Probado en Chrome sin ventana, en móvil y en escritorio: sin errores ni ficheros que falten, y la película del reloj y el resto funcionan.
 - **Sin subir.** Subir `main` publica esto y además los 19 commits del 27-nov que siguen en local (`web-experimental/`, `web-v2/`, `web-v2b/`, la guía de pruebas, los papeles). Se lo pregunté a Pepe.
+- 02:56: Pepe vio las dos webs experimentales en artefactos privados de Claude y decidió: «me quedo con la original sin la caja» (D-43). Le hice otra vista previa privada con `docs/` tal como está en local (sin la caja). `sw.js` y `img/enlace.jpg` no van en la vista previa: los artefactos no admiten service workers. Las webs A y B se guardan.
 

@@ -421,7 +421,7 @@ Reunidas por la sesión del PC a partir de los documentos de las dos sesiones. D
 - **Qué llevó a ella:** le gusta más. No dijo por qué.
 - **Qué se descartó:** seguir con la A.
 - **Lo que no se sabe:** si la B sustituirá a la web publicada (`docs/`) o seguirá aparte. Ni cuándo llegan las piezas. Pepe no lo ha dicho.
-- **Estado:** Activa. Esperando las piezas y las fotos de Pepe.
+- **Estado:** **Superada por D-43** (18-dic): Pepe se queda con la web original, sin la caja. `web-v2b/` se guarda.
 
 
 ### D-42. La web publicada deja de enseñar la caja
@@ -432,4 +432,13 @@ Reunidas por la sesión del PC a partir de los documentos de las dos sesiones. D
 - **Qué se descartó:** nada.
 - **Pegas que se conocen:** sin la primera visita, quien escanee el NFC verá el reloj antes de abrir la caja. Quien ya tenga la web guardada en el móvil verá la versión nueva en cuanto tenga conexión (el `sw.js` pasa a `eventually-core-v5`).
 - **Estado:** Hecho en local el 18-dic a las 02:55. **Sin publicar: espera el «sí» de Pepe.**
+
+
+### D-43. Se queda la web original, sin la caja
+- **Fecha:** 18-dic-2026, 02:56.
+- **Quién decide:** Pepe, después de ver otra vez las dos webs experimentales: «Vale no, me quedo con la original sin la caja».
+- **Decisión:** la web que sigue es la publicada (`docs/`) con lo de D-42 (sin la caja). Las webs A (`web-v2/`) y B (`web-v2b/`) se guardan pero no se siguen; D-41 queda superada.
+- **Qué llevó a ella:** No consta.
+- **Qué se descartó:** seguir con la B (D-41) o con la A (D-39).
+- **Estado:** Activa. La web sin la caja aún no está publicada: espera el «sí» de Pepe. Se la enseñé en un artefacto privado de Claude («Eventually · la web sin la caja (vista previa)»).
 
