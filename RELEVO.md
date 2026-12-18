@@ -452,3 +452,4 @@ Tres encargos de Pepe en la misma mañana. Va todo en una entrada.
   - Probado sin errores ni 404 en móvil y en escritorio. Vista previa privada actualizada (`1797559653-343d`).
   - **Commit local, sin subir:** le pregunto a Pepe si lo subo; subir publica la web.
   - Sin comprobar en un móvil real.
+- 03:12: Pepe dijo «sí». **Subido a `main` (`bab2005`)**. GitHub Pages lo publicó sin errores («pages build and deployment»: success).
