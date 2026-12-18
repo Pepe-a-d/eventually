@@ -431,7 +431,7 @@ Reunidas por la sesión del PC a partir de los documentos de las dos sesiones. D
 - **Qué llevó a ella:** No consta.
 - **Qué se descartó:** nada.
 - **Pegas que se conocen:** sin la primera visita, quien escanee el NFC verá el reloj antes de abrir la caja. Quien ya tenga la web guardada en el móvil verá la versión nueva en cuanto tenga conexión (el `sw.js` pasa a `eventually-core-v5`).
-- **Estado:** Hecho en local el 18-dic a las 02:55. **Sin publicar: espera el «sí» de Pepe.**
+- **Estado:** Publicado el 18-dic a las 03:01.
 
 
 ### D-43. Se queda la web original, sin la caja
@@ -440,7 +440,7 @@ Reunidas por la sesión del PC a partir de los documentos de las dos sesiones. D
 - **Decisión:** la web que sigue es la publicada (`docs/`) con lo de D-42 (sin la caja). Las webs A (`web-v2/`) y B (`web-v2b/`) se guardan pero no se siguen; D-41 queda superada.
 - **Qué llevó a ella:** No consta.
 - **Qué se descartó:** seguir con la B (D-41) o con la A (D-39).
-- **Estado:** Activa. La web sin la caja aún no está publicada: espera el «sí» de Pepe. Se la enseñé en un artefacto privado de Claude («Eventually · la web sin la caja (vista previa)»).
+- **Estado:** Activa. Publicada el 18-dic a las 03:01. Se la enseñé en un artefacto privado de Claude («Eventually · la web sin la caja (vista previa)»).
 
 
 ### D-44. Fuera «Por si acaso» y «Son las… Más o menos.» de la web
@@ -449,5 +449,5 @@ Reunidas por la sesión del PC a partir de los documentos de las dos sesiones. D
 - **Decisión:** se quitan de `docs/` las instrucciones «Por si acaso» y la parte del reloj con la hora de verdad. Con esta última se van también el botón «Apagar la luz» y la foto del reloj sin agujas (`img/reloj.webp`). La web queda así: la película del reloj, la ficha, la nota y el pie. El texto «Señalan la hora. Más o menos.» de la película se queda.
 - **Qué llevó a ella:** No consta.
 - **Qué se descartó:** nada.
-- **Estado:** Hecho en local. **Sin publicar: espera el «sí» de Pepe.** El `sw.js` pasa a `eventually-core-v6`.
+- **Estado:** Publicado el 18-dic a las 03:01. El `sw.js` pasa a `eventually-core-v6`.
 
